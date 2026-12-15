@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Il futuro dei LLM — Scenari, agenti e regole | Inside LLMs</title>
+  <meta name="description" content="Modelli multimodali, agenti, small language models, consumo energetico e scenari al 2030. Con quiz di sintesi e timeline.">
+  <meta name="author" content="Progetto Inside LLMs">
+  <meta name="theme-color" content="#060a13">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="Inside LLMs">
+  <meta property="og:title" content="Il futuro dei LLM — Scenari, agenti e regole | Inside LLMs">
+  <meta property="og:description" content="Modelli multimodali, agenti, small language models, consumo energetico e scenari al 2030. Con quiz di sintesi e timeline.">
+  <meta property="og:image" content="../assets/images/og-cover.svg">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script defer src="../js/navigation.js"></script>
+  <script defer src="../js/animations.js"></script>
+  <script defer src="../js/diagrams.js"></script>
+  <script defer src="../js/quiz.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/main.js"></script>
+</head>
+<body data-page="future">
+<a class="skip-link" href="#main">Salta al contenuto</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html" aria-label="Inside LLMs, torna alla home">
+      <img class="brand-logo" src="../assets/icons/logo.svg" alt="" width="34" height="34">
+      <span class="brand-name">inside<span>llms</span></span>
+    </a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Apri il menu di navigazione">
+      <span class="nav-toggle-box" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Navigazione principale">
+      <ul class="nav-list">
+          <li><a class="nav-link" data-nav="home" href="../index.html">Home</a></li>
+          <li><a class="nav-link" data-nav="architecture" href="architecture.html">Architettura</a></li>
+          <li><a class="nav-link" data-nav="training" href="training.html">Training</a></li>
+          <li><a class="nav-link" data-nav="hardware" href="hardware.html">Hardware</a></li>
+          <li><a class="nav-link" data-nav="limitations" href="limitations.html">Limiti</a></li>
+          <li><a class="nav-link" data-nav="security" href="security.html">Sicurezza</a></li>
+          <li><a class="nav-link" data-nav="civics" href="civics.html">Civica</a></li>
+          <li><a class="nav-link is-active" aria-current="page" data-nav="future" href="future.html">Futuro</a></li>
+          <li data-behind-lock hidden><a class="nav-link" data-nav="behind" href="behind.html">Dietro le quinte</a></li>
+      </ul>
+      <p class="nav-note">Un percorso per capire e discutere</p>
+    </nav>
+  </div>
+  <div class="scroll-progress" data-progress aria-hidden="true"></div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Percorso di navigazione">
+        <ol>
+          <li><a href="../index.html">Home</a></li>
+          <li aria-current="page">Futuro</li>
+        </ol>
+      </nav>
+      <p class="eyebrow"><span class="eyebrow-index">07</span> Futuro</p>
+      <h1>Il futuro non è scritto: dipende dalle scelte</h1>
+      <p class="lead">I LLM evolveranno, ma non sappiamo esattamente come. Possiamo però osservare i segnali: costi, affidabilità, energia, regole, accesso e distribuzione dei benefici. Il futuro dell'IA è anche una questione di cittadinanza.</p>
+      <ul class="page-facts">
+        <li>Multimodalità</li>
+        <li>Agenti</li>
+        <li>Modelli piccoli</li>
+        <li>Quiz di sintesi</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="trends-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Tendenze</p>
+        <h2 id="trends-title">Quattro direzioni possibili</h2>
+        <p>Non sono previsioni: sono traiettorie già visibili. Il modo in cui si intrecceranno dipenderà da ricerca, investimenti, regole e scelte collettive.</p>
+      </div>
+
+      <div class="grid grid--4" data-stagger>
+        <article class="card reveal">
+          <span class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/><path d="M9 21h6M9 17h6"/></svg>
+          </span>
+          <span class="card__index">01</span>
+          <h3>Multimodalità</h3>
+          <p>I modelli diventano capaci di collegare testo, immagini, audio e video. L'interazione si avvicina a quella umana, ma aumenta la superficie di errore e di manipolazione.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card__icon card__icon--violet" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8M4 8h4v4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><circle cx="12" cy="12" r="3"/></svg>
+          </span>
+          <span class="card__index">02</span>
+          <h3>Agenti</h3>
+          <p>I sistemi non solo rispondono, ma pianificano passi e usano strumenti: cercano, scrivono, prenotano, eseguono codice. Serve molta attenzione a permessi e supervisione.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card__icon card__icon--lime" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+          </span>
+          <span class="card__index">03</span>
+          <h3>Modelli piccoli</h3>
+          <p>Modelli specializzati e compressi possono girare su dispositivi locali, riducendo costi e latenza. Non sostituiscono i modelli frontier, ma cambiano l'accesso.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card__icon card__icon--amber" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h12"/><path d="M17 18l2 2 4-4"/></svg>
+          </span>
+          <span class="card__index">04</span>
+          <h3>Regole e trasparenza</h3>
+          <p>Norme come l'AI Act, standard tecnici e obblighi di documentazione diventano parte del prodotto. La sfida è rendere le regole comprensibili e applicabili.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="scenarios-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Scenari</p>
+        <h2 id="scenarios-title">Quattro futuri possibili, nessuna certezza</h2>
+        <p>Gli scenari servono a ragionare, non a indovinare. Ognuno ha driver, opportunità e rischi diversi.</p>
+      </div>
+
+      <div class="grid grid--2" data-stagger>
+        <article class="card reveal">
+          <div class="cluster" style="justify-content:space-between;margin-bottom:0.6rem">
+            <span class="tag tag--lime">Scenario A</span>
+            <span class="tag">Diffusione</span>
+          </div>
+          <h3>Assistenti ovunque, ma controllabili</h3>
+          <p>L'IA diventa un supporto quotidiano integrato in scuola, lavoro e servizi pubblici. Costi in calo, modelli piccoli e strumenti di verifica rendono l'uso più accessibile.</p>
+          <p class="note" style="margin-top:0.6rem">Rischio: dipendenza e concentrazione del potere nelle piattaforme che controllano i modelli.</p>
+        </article>
+        <article class="card reveal">
+          <div class="cluster" style="justify-content:space-between;margin-bottom:0.6rem">
+            <span class="tag tag--violet">Scenario B</span>
+            <span class="tag">Automazione</span>
+          </div>
+          <h3>Agenti autonomi e nuovi rischi</h3>
+          <p>Sistemi capaci di agire per conto nostro svolgono compiti complessi. Aumentano produttività e comodità, ma anche errori a cascata, frodi e responsabilità difficili da attribuire.</p>
+          <p class="note" style="margin-top:0.6rem">Rischio: azioni irreversibili senza supervisione umana adeguata.</p>
+        </article>
+        <article class="card reveal">
+          <div class="cluster" style="justify-content:space-between;margin-bottom:0.6rem">
+            <span class="tag tag--accent">Scenario C</span>
+            <span class="tag">Regole</span>
+          </div>
+          <h3>IA pubblica e regolata</h3>
+          <p>Standard comuni, audit, trasparenza e beni pubblici digitali diventano centrali. L'accesso è più equo, ma l'innovazione può rallentare se le regole sono rigide o disomogenee.</p>
+          <p class="note" style="margin-top:0.6rem">Rischio: burocrazia senza capacità tecnica e regole solo formali.</p>
+        </article>
+        <article class="card reveal">
+          <div class="cluster" style="justify-content:space-between;margin-bottom:0.6rem">
+            <span class="tag tag--amber">Scenario D</span>
+            <span class="tag">Plateau</span>
+          </div>
+          <h3>Crescita più lenta del previsto</h3>
+          <p>I miglioramenti diventano marginali, i costi restano alti e l'affidabilità non basta per molti usi critici. L'IA resta importante, ma meno pervasiva delle promesse iniziali.</p>
+          <p class="note" style="margin-top:0.6rem">Rischio: aspettative deluse e investimenti inefficienti.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="timeline-title">
+    <div class="container">
+      <div class="split">
+        <div class="reveal">
+          <p class="eyebrow">Orizzonte</p>
+          <h2 id="timeline-title">Segnali da osservare, non profezie</h2>
+          <p class="muted" style="margin-top:1rem">Le date sono indicative. Servono a organizzare l'attenzione, non a prevedere il futuro. Un buon osservatore guarda a costi, qualità, regole e impatti reali.</p>
+          <div class="timeline" style="margin-top:1.2rem">
+            <div class="timeline__item">
+              <span class="timeline__date">2026–2027</span>
+              <h3>Consolidamento</h3>
+              <p>Agenti più diffusi, multimodalità matura, applicazione progressiva delle regole europee. Cresce la domanda di valutazione indipendente.</p>
+            </div>
+            <div class="timeline__item">
+              <span class="timeline__date">2028–2030</span>
+              <h3>Efficienza e integrazione</h3>
+              <p>Modelli piccoli e specializzati, inferenza locale, forte competizione sui costi. Energia e dati diventano vincoli sempre più visibili.</p>
+            </div>
+            <div class="timeline__item">
+              <span class="timeline__date">2031–2035</span>
+              <h3>Scenari divergenti</h3>
+              <p>La traiettoria dipenderà da scoperte, investimenti, regole e scelte sociali. Nessuno può garantire quale scenario prevarrà.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="card card--static">
+            <h3>Cinque indicatori concreti</h3>
+            <ul class="small muted" style="margin-top:0.7rem;padding-left:1.1rem;display:grid;gap:0.55rem">
+              <li><strong>Costo per token:</strong> scende davvero o resta alto per i modelli migliori?</li>
+              <li><strong>Affidabilità:</strong> gli errori diminuiscono nei compiti reali, non solo nei benchmark?</li>
+              <li><strong>Energia:</strong> i data center diventano più efficienti o la domanda cresce più dei risparmi?</li>
+              <li><strong>Regole:</strong> le norme vengono applicate e comprese, o restano sulla carta?</li>
+              <li><strong>Accesso:</strong> chi può usare questi strumenti e chi resta escluso?</li>
+            </ul>
+          </div>
+          <div class="callout callout--warning" style="margin-top:1rem">
+            <span class="callout__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+            </span>
+            <div><strong>AGI: dibattito aperto</strong><p>Non esiste una definizione condivisa di «intelligenza generale» né una prova che sia imminente. È più utile chiedersi quali capacità servono, con quali garanzie e per chi.</p></div>
+          </div>
+          <details class="accordion" style="margin-top:0.8rem">
+            <summary>Perché evitare le previsioni categoriche</summary>
+            <div class="accordion__body">
+              <p>Le previsioni sull'IA sono spesso influenzate da interessi commerciali, entusiasmo o paura. Meglio identificare ipotesi, indicatori e conseguenze: è un atteggiamento più scientifico e più civico.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="questions-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Domande aperte</p>
+        <h2 id="questions-title">Le domande che contano più delle risposte</h2>
+        <p>Il futuro dell'IA si costruisce anche con il linguaggio e le priorità che scegliamo. Queste domande possono guidare un dibattito in classe.</p>
+      </div>
+
+      <div class="grid grid--3" data-stagger>
+        <article class="card reveal">
+          <h3>Chi decide?</h3>
+          <p>Chi stabilisce quali valori un modello deve seguire? Chi risponde quando sbaglia? Le decisioni devono essere trasparenti e contestabili.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Chi paga?</h3>
+          <p>I costi ambientali, sociali ed economici non sono distribuiti in modo uniforme. Chi trae beneficio e chi sopporta i rischi?</p>
+        </article>
+        <article class="card reveal">
+          <h3>Chi resta fuori?</h3>
+          <p>Lingue, disabilità, territori e competenze diverse richiedono attenzione. L'innovazione non è inclusiva se produce nuove disuguaglianze.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Quali lavori cambiano?</h3>
+          <p>L'automazione trasforma compiti e professioni. Formazione, tutele e contrattazione sono parte della risposta, non un dettaglio.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Come si verifica?</h3>
+          <p>Servono fonti, audit, dati aperti e competenze diffuse. La fiducia cieca non è una strategia di sicurezza.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Che uso vogliamo?</h3>
+          <p>Non tutto ciò che è tecnicamente possibile è desiderabile. La scelta dei casi d'uso è una scelta politica e civile.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="quiz-future" aria-labelledby="quiz-future-title">
+    <div class="container container--narrow">
+      <div class="section-head">
+        <p class="eyebrow">Verifica finale</p>
+        <h2 id="quiz-future-title">Sei domande per chiudere il percorso</h2>
+        <p>Questo quiz riprende idee da tutte le sezioni. Serve a capire se riesci a collegare tecnica, limiti e cittadinanza.</p>
+      </div>
+
+      <div class="quiz reveal" data-quiz>
+        <div class="quiz__head">
+          <div>
+            <span class="quiz__kicker">Quiz di sintesi · Inside LLMs</span>
+            <h3>Tecnologia, società, futuro</h3>
+          </div>
+          <span class="quiz__count">6 domande</span>
+        </div>
+
+        <fieldset class="quiz-question" data-question data-correct="b" data-explanation="Un modello multimodale può elaborare e collegare più tipi di contenuto, come testo, immagini, audio e video. Questo amplia le applicazioni ma anche i rischi di errore e manipolazione.">
+          <legend class="quiz-prompt"><span class="quiz-index">01</span> Che cosa caratterizza un modello multimodale?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="fut-q1" value="a"><span class="quiz-option-text"><b>A</b> Usa solo testo scritto in italiano</span></label>
+            <label class="quiz-option"><input type="radio" name="fut-q1" value="b"><span class="quiz-option-text"><b>B</b> Elabora più tipi di contenuto, come testo, immagini e audio</span></label>
+            <label class="quiz-option"><input type="radio" name="fut-q1" value="c"><span class="quiz-option-text"><b>C</b> Non ha bisogno di dati</span></label>
+            <label class="quiz-option"><input type="radio" name="fut-q1" value="d"><span class="quiz-option-text"><b>D</b> Funziona solo su carta</span></label>
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-question data-correct="c" data-explanation="Un agente può pianificare una sequenza di azioni e usare strumenti esterni per raggiungere un obiettivo. Questo lo rende più potente, ma anche più pericoloso se i permessi non sono limitati.">
+          <legend class="quiz-prompt"><span class="quiz-index">02</span> Cosa distingue un agente da un semplice chatbot?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="fut-q2" value="a"><span class="quiz-option-text"><b>A</b> Risponde sempre più velocemente</span></label>
+            <label class="quiz-option"><input type="radio" name="fut-q2" value="b"><span class="quiz-option-text"><b>B</b> Ha un'interfaccia colorata</span></label>
+            <label class="quiz-option"><input type="radio" name="fut-q2" value="c"><span class="quiz-option-text"><b>C</b> Pianifica passi e usa strumenti per compiere azioni</span></label>
+            <label class="quiz-option"><input type="radio" name="fut-q2" value="d"><span class="quiz-option-text"><b>D</b> Non può sbagliare</span></label>
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-question data-correct="a" data-explanation="I modelli piccoli possono ridurre costi, latenza e dipendenza dal cloud, e abilitare l'inferenza locale. Per compiti complessi possono però essere meno capaci dei modelli più grandi.">
+          <legend class="quiz-prompt"><span class="quiz-index">03</span> Qual è un possibile vantaggio dei modelli linguistici piccoli?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="fut-q3" value="a"><span class="quiz-option-text"><b>A</b> Possono girare localmente con meno risorse</span></label>
+            <label class="quiz-option"><input type="radio" name="fut-q3" value="b"><span class="quiz-option-text"><b>B</b> Eliminano ogni bias</span></label>
+            <label class="quiz-option"><input type="radio" name="fut-q3" value="c"><span class="quiz-option-text"><b>C</b> Non richiedono addestramento</span></label>
+            <label class="quiz-option"><input type="radio" name="fut-q3" value="d"><span class="quiz-option-text"><b>D</b> Sono sempre più accurati dei modelli grandi</span></label>
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-question data-correct="d" data-explanation="Il test-time compute indica più calcolo dedicato al momento della risposta, per esempio per esplorare passaggi o verificare soluzioni. Può migliorare alcuni compiti, ma aumenta costi e latenza.">
+          <legend class="quiz-prompt"><span class="quiz-index">04</span> Che cosa significa «test-time compute»?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="fut-q4" value="a"><span class="quiz-option-text"><b>A</b> Addestrare il modello una sola volta</span></label>
+            <label class="quiz-option"><input type="radio" name="fut-q4" value="b"><span class="quiz-option-text"><b>B</b> Ridurre la memoria del data center</span></label>
+            <label class="quiz-option"><input type="radio" name="fut-q4" value="c"><span class="quiz-option-text"><b>C</b> Cambiare il colore dell'interfaccia</span></label>
+            <label class="quiz-option"><input type="radio" name="fut-q4" value="d"><span class="quiz-option-text"><b>D</b> Usare più calcolo al momento della risposta per ragionare</span></label>
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-question data-correct="b" data-explanation="Il futuro dell'IA non dipende solo dalla ricerca tecnica: contano regole, investimenti, accesso, lavoro, energia e distribuzione dei benefici. Sono scelte sociali e politiche.">
+          <legend class="quiz-prompt"><span class="quiz-index">05</span> Quale fattore è centrale nel futuro dell'IA oltre alla tecnologia?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="fut-q5" value="a"><span class="quiz-option-text"><b>A</b> Solo la dimensione dello schermo</span></label>
+            <label class="quiz-option"><input type="radio" name="fut-q5" value="b"><span class="quiz-option-text"><b>B</b> Regole, accesso, lavoro e distribuzione dei benefici</span></label>
+            <label class="quiz-option"><input type="radio" name="fut-q5" value="c"><span class="quiz-option-text"><b>C</b> Il numero di emoji nelle risposte</span></label>
+            <label class="quiz-option"><input type="radio" name="fut-q5" value="d"><span class="quiz-option-text"><b>D</b> La marca del mouse</span></label>
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-question data-correct="a" data-explanation="Un plateau significa che i miglioramenti diventano più lenti o marginali. Non è una previsione certa: è uno scenario da monitorare con indicatori concreti, senza entusiasmo o catastrofismo.">
+          <legend class="quiz-prompt"><span class="quiz-index">06</span> Cosa descrive lo scenario del «plateau»?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="fut-q6" value="a"><span class="quiz-option-text"><b>A</b> Miglioramenti più lenti e incerti, con aspettative ridimensionate</span></label>
+            <label class="quiz-option"><input type="radio" name="fut-q6" value="b"><span class="quiz-option-text"><b>B</b> L'IA diventa obbligatoria a scuola</span></label>
+            <label class="quiz-option"><input type="radio" name="fut-q6" value="c"><span class="quiz-option-text"><b>C</b> Tutti i modelli diventano open source</span></label>
+            <label class="quiz-option"><input type="radio" name="fut-q6" value="d"><span class="quiz-option-text"><b>D</b> I data center smettono di consumare energia</span></label>
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+
+        <div class="quiz-actions">
+          <button class="btn btn--primary" type="button" data-quiz-check>Verifica risposte</button>
+          <button class="btn btn--ghost" type="button" data-quiz-reset hidden>Riprova</button>
+        </div>
+
+        <div class="quiz-result" data-quiz-result aria-live="polite" hidden>
+          <div class="quiz-scoreline">
+            <strong data-quiz-score>0/6</strong>
+            <span data-quiz-percent>0%</span>
+          </div>
+          <div class="meter" aria-hidden="true"><span data-quiz-meter></span></div>
+          <p class="quiz-message" data-quiz-message></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="final-cta-title">
+    <div class="container">
+      <div class="cta-band reveal">
+        <p class="eyebrow" style="justify-content:center">Ultima tappa tematica</p>
+        <h2 id="final-cta-title">Capire è il primo atto di cittadinanza</h2>
+        <p>Hai attraversato architettura, dati, hardware, limiti, sicurezza e regole. Il passo successivo è usare queste conoscenze nelle scelte quotidiane: a scuola, online e nella società. C'è ancora un capitolo: il racconto di come è nato questo sito.</p>
+        <div class="cluster">
+          <a class="btn btn--primary" href="behind.html">Scopri il dietro le quinte</a>
+          <a class="btn btn--ghost" href="../index.html">Torna alla home</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <nav class="page-pager" data-pager aria-label="Navigazione tra le pagine"></nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-aura" aria-hidden="true"></div>
+  <div class="container footer-main">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html" aria-label="Inside LLMs, torna alla home">
+        <img class="brand-logo" src="../assets/icons/logo.svg" alt="" width="34" height="34">
+        <span class="brand-name">inside<span>llms</span></span>
+      </a>
+      <p>Un percorso didattico per capire come funzionano i Large Language Models, dal transformer alle responsabilità di cittadinanza digitale.</p>
+    </div>
+    <div class="footer-signoff">
+      <p class="footer-meta">© <span data-year>2026</span> Inside LLMs</p>
+      <p class="footer-signoff__note">Contenuti didattici · Educazione civica digitale</p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>I dati tecnici sono ordini di grandezza a scopo didattico e possono variare. Le simulazioni non rappresentano misurazioni reali.</p>
+    <button class="to-top" type="button" data-to-top aria-label="Torna all'inizio della pagina">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      <span>Torna su</span>
+    </button>
+  </div>
+  <span class="footer-watermark" aria-hidden="true">inside llms</span>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Educazione civica e IA — AI Act, GDPR e glossario | Inside LLMs</title>
+  <meta name="description" content="Cittadinanza digitale, AI Act europeo, GDPR, copyright, bias e uso responsabile dell'IA. Con glossario interattivo e quiz.">
+  <meta name="author" content="Progetto Inside LLMs">
+  <meta name="theme-color" content="#060a13">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="Inside LLMs">
+  <meta property="og:title" content="Educazione civica e IA — AI Act, GDPR e glossario | Inside LLMs">
+  <meta property="og:description" content="Cittadinanza digitale, AI Act europeo, GDPR, copyright, bias e uso responsabile dell'IA. Con glossario interattivo e quiz.">
+  <meta property="og:image" content="../assets/images/og-cover.svg">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script defer src="../js/navigation.js"></script>
+  <script defer src="../js/animations.js"></script>
+  <script defer src="../js/diagrams.js"></script>
+  <script defer src="../js/quiz.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/main.js"></script>
+</head>
+<body data-page="civics">
+<a class="skip-link" href="#main">Salta al contenuto</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html" aria-label="Inside LLMs, torna alla home">
+      <img class="brand-logo" src="../assets/icons/logo.svg" alt="" width="34" height="34">
+      <span class="brand-name">inside<span>llms</span></span>
+    </a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Apri il menu di navigazione">
+      <span class="nav-toggle-box" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Navigazione principale">
+      <ul class="nav-list">
+          <li><a class="nav-link" data-nav="home" href="../index.html">Home</a></li>
+          <li><a class="nav-link" data-nav="architecture" href="architecture.html">Architettura</a></li>
+          <li><a class="nav-link" data-nav="training" href="training.html">Training</a></li>
+          <li><a class="nav-link" data-nav="hardware" href="hardware.html">Hardware</a></li>
+          <li><a class="nav-link" data-nav="limitations" href="limitations.html">Limiti</a></li>
+          <li><a class="nav-link" data-nav="security" href="security.html">Sicurezza</a></li>
+          <li><a class="nav-link is-active" aria-current="page" data-nav="civics" href="civics.html">Civica</a></li>
+          <li><a class="nav-link" data-nav="future" href="future.html">Futuro</a></li>
+          <li data-behind-lock hidden><a class="nav-link" data-nav="behind" href="behind.html">Dietro le quinte</a></li>
+      </ul>
+      <p class="nav-note">Un percorso per capire e discutere</p>
+    </nav>
+  </div>
+  <div class="scroll-progress" data-progress aria-hidden="true"></div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Percorso di navigazione">
+        <ol>
+          <li><a href="../index.html">Home</a></li>
+          <li aria-current="page">Educazione civica</li>
+        </ol>
+      </nav>
+      <p class="eyebrow"><span class="eyebrow-index">06</span> Educazione civica</p>
+      <h1>Diritti, doveri e responsabilità nell'era dell'IA</h1>
+      <p class="lead">L'intelligenza artificiale non è solo una questione tecnica. Tocca l'uguaglianza, la privacy, il lavoro, la scuola, l'informazione e la partecipazione democratica. Essere cittadini digitali significa saper usare questi strumenti senza rinunciare al pensiero critico.</p>
+      <ul class="page-facts">
+        <li>AI Act</li>
+        <li>GDPR</li>
+        <li>Copyright e scuola</li>
+        <li>Glossario interattivo</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="citizenship-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Cittadinanza digitale</p>
+        <h2 id="citizenship-title">Quattro dimensioni da tenere insieme</h2>
+        <p>La competenza digitale non è solo saper usare un'app. È la capacità di comprendere, valutare, scegliere e partecipare in modo consapevole.</p>
+      </div>
+
+      <div class="grid grid--4" data-stagger>
+        <article class="card reveal">
+          <span class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8l7-5 7 5M5 8v8l7 5 7-5V8"/></svg>
+          </span>
+          <h3>Diritti</h3>
+          <p>Privacy, non discriminazione, libertà di espressione, accesso all'istruzione e tutela dei minori valgono anche online.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card__icon card__icon--violet" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </span>
+          <h3>Doveri</h3>
+          <p>Verificare prima di condividere, rispettare le persone, non diffondere dati altrui, dichiarare l'uso dell'IA quando serve.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card__icon card__icon--lime" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/><path d="M9 21h6M9 17h6"/></svg>
+          </span>
+          <h3>Pensiero critico</h3>
+          <p>Chiedersi chi ha prodotto un contenuto, con quali dati, per quale scopo e con quali interessi. La fluidità non è una prova.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card__icon card__icon--amber" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+          <h3>Partecipazione</h3>
+          <p>Discutere le regole, segnalare problemi, chiedere trasparenza e partecipare alle decisioni pubbliche sull'IA.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="ai-act-title">
+    <div class="container">
+      <div class="split">
+        <div class="reveal">
+          <p class="eyebrow">Normativa europea</p>
+          <h2 id="ai-act-title">L'AI Act e l'approccio basato sul rischio</h2>
+          <p class="muted" style="margin-top:1rem">Il Regolamento europeo sull'intelligenza artificiale (AI Act) non vieta tutta l'IA: distingue i sistemi in base al rischio e prevede obblighi crescenti. È entrato in vigore nel 2024 e si applica in modo progressivo.</p>
+          <p class="muted" style="margin-top:0.8rem">Le pratiche vietate includono alcune forme di manipolazione, punteggio sociale e identificazione biometrica in determinati contesti. I sistemi ad alto rischio devono rispettare requisiti di documentazione, qualità dei dati, sorveglianza umana e trasparenza.</p>
+          <div class="callout" style="margin-top:1.2rem">
+            <span class="callout__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8l7-5 7 5M5 8v8l7 5 7-5V8"/></svg>
+            </span>
+            <div><strong>Perché riguarda la scuola</strong><p>Anche un chatbot didattico o un sistema di valutazione automatica può avere effetti su diritti e opportunità. Conoscere la categoria di rischio aiuta a fare domande precise.</p></div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="risk-pyramid" role="img" aria-label="Piramide del rischio dell'AI Act: pratiche inaccettabili e vietate; alto rischio con obblighi stringenti; rischio limitato con obblighi di trasparenza; rischio minimo con obblighi ridotti.">
+            <div class="risk-tier risk-tier--unacceptable" style="--w:52%"><strong>Inaccettabile</strong>vietato</div>
+            <div class="risk-tier risk-tier--high" style="--w:68%"><strong>Alto rischio</strong>obblighi stringenti</div>
+            <div class="risk-tier risk-tier--limited" style="--w:84%"><strong>Rischio limitato</strong>trasparenza</div>
+            <div class="risk-tier risk-tier--minimal" style="--w:100%"><strong>Rischio minimo</strong>obblighi ridotti</div>
+          </div>
+          <p class="note" style="margin-top:0.8rem">Rappresentazione semplificata. Le categorie e gli obblighi effettivi sono definiti dal regolamento e dalle linee guida applicative.</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:2.2rem">Tappe dell'applicazione</h3>
+      <div class="timeline" style="margin-top:1rem">
+        <div class="timeline__item reveal">
+          <span class="timeline__date">2018</span>
+          <h3>GDPR applicabile</h3>
+          <p>Il Regolamento generale sulla protezione dei dati rafforza i diritti delle persone e gli obblighi di chi tratta dati personali.</p>
+        </div>
+        <div class="timeline__item reveal">
+          <span class="timeline__date">2021</span>
+          <h3>Proposta di regolamento sull'IA</h3>
+          <p>La Commissione europea propone un quadro comune basato su rischio, trasparenza e sorveglianza umana.</p>
+        </div>
+        <div class="timeline__item reveal">
+          <span class="timeline__date">2024</span>
+          <h3>Entrata in vigore dell'AI Act</h3>
+          <p>Il regolamento entra in vigore; le disposizioni si applicano gradualmente nei mesi e negli anni successivi.</p>
+        </div>
+        <div class="timeline__item reveal">
+          <span class="timeline__date">2025</span>
+          <h3>Obblighi per i modelli generali</h3>
+          <p>Si rafforzano gli obblighi per i fornitori di modelli di IA per uso generale, tra documentazione, copyright e informazioni sui contenuti generati.</p>
+        </div>
+        <div class="timeline__item reveal">
+          <span class="timeline__date">2026–2027</span>
+          <h3>Applicazione per i sistemi ad alto rischio</h3>
+          <p>Le regole per le categorie ad alto rischio diventano applicabili secondo il calendario previsto, con un periodo transitorio per alcuni sistemi.</p>
+        </div>
+      </div>
+      <p class="note" style="margin-top:0.8rem">Date e ambiti sono semplificati a scopo didattico. Per un caso concreto consulta il testo ufficiale e le linee guida vigenti.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="gdpr-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Protezione dei dati</p>
+        <h2 id="gdpr-title">GDPR: i tuoi dati, i tuoi diritti</h2>
+        <p>Il GDPR si applica al trattamento dei dati personali, compresi molti usi dell'IA. Non basta «mettere una spunta»: servono finalità chiare, minimizzazione e sicurezza.</p>
+      </div>
+
+      <div class="grid grid--3" data-stagger>
+        <article class="card reveal">
+          <h3>Informazione e consenso</h3>
+          <p>Devi sapere quali dati sono raccolti, per quale finalità e per quanto tempo. Il consenso deve essere libero, specifico, informato e revocabile.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Minimizzazione</h3>
+          <p>Raccogli solo i dati necessari. Incollare un documento con nomi, voti o diagnosi in un chatbot può essere un trattamento eccessivo e rischioso.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Diritti dell'interessato</h3>
+          <p>Accesso, rettifica, cancellazione, limitazione, portabilità e opposizione. Le decisioni automatizzate con effetti significativi richiedono tutele specifiche.</p>
+        </article>
+      </div>
+
+      <div class="callout callout--danger reveal" style="margin-top:1.2rem">
+        <span class="callout__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+        </span>
+        <div><strong>Regola pratica per la scuola</strong><p>Non inserire nei prompt dati personali di compagni, docenti, famiglie o terzi. Se un'attività richiede dati reali, devono essere anonimizzati e autorizzati secondo le regole dell'istituto.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="rights-title">
+    <div class="container">
+      <div class="split">
+        <div class="reveal">
+          <p class="eyebrow">Costituzione e diritti</p>
+          <h2 id="rights-title">Principi che valgono anche online</h2>
+          <p class="muted" style="margin-top:1rem">La Costituzione italiana non parla di intelligenza artificiale, ma offre criteri potenti: la pari dignità sociale, l'uguaglianza sostanziale, la libertà di espressione e la tutela della persona.</p>
+          <p class="muted" style="margin-top:0.8rem">Questi principi aiutano a valutare un sistema di IA: chi avvantaggia? Chi può essere danneggiato? Chi può contestare una decisione? Quali informazioni mancano?</p>
+          <blockquote class="quote" style="margin-top:1.2rem">
+            «Tutti i cittadini hanno pari dignità sociale e sono eguali davanti alla legge, senza distinzione di sesso, di razza, di lingua, di religione, di opinioni politiche, di condizioni personali e sociali.»
+            <footer>Costituzione italiana, articolo 3</footer>
+          </blockquote>
+        </div>
+
+        <div class="stack reveal">
+          <div class="card card--static">
+            <h3>Copyright e contenuti generati</h3>
+            <p>Il diritto d'autore protegge opere originali. L'uso di testi e immagini per addestrare modelli, così come la titolarità degli output, è oggetto di dibattito giuridico e di casi concreti.</p>
+            <p class="note" style="margin-top:0.6rem">Non è consulenza legale: per un caso reale servono fonti aggiornate e un professionista.</p>
+          </div>
+          <div class="card card--static">
+            <h3>Trasparenza e contenuti sintetici</h3>
+            <p>Un contenuto generato o manipolato dovrebbe essere riconoscibile come tale. Deepfake, voci clonate e immagini sintetiche possono ingannare e danneggiare la fiducia pubblica.</p>
+          </div>
+          <div class="card card--static">
+            <h3>Lavoro e competenze</h3>
+            <p>L'automazione cambia compiti e professioni. La risposta civile non è solo «resistere» o «accelerare»: servono formazione, tutele, contrattazione e una distribuzione equa dei benefici.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="decalogue-title">
+    <div class="container">
+      <div class="split">
+        <div class="reveal">
+          <p class="eyebrow">Uso responsabile</p>
+          <h2 id="decalogue-title">Sei pratiche per la scuola</h2>
+          <p class="muted" style="margin-top:1rem">Non sono regole burocratiche: sono abitudini che proteggono te, i tuoi compagni e la qualità del tuo apprendimento. Spunta quelle che riesci già a rispettare.</p>
+          <div class="callout callout--success" style="margin-top:1.2rem">
+            <span class="callout__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <div><strong>La regola più importante</strong><p>Usa l'IA per capire meglio, non per evitare di capire. Se non sai spiegare ciò che hai consegnato, il lavoro non è davvero tuo.</p></div>
+          </div>
+        </div>
+
+        <div class="checklist reveal" data-checklist>
+          <div class="checklist__head">
+            <span>Decalogo personale</span>
+            <strong data-checklist-progress-text>0 di 6</strong>
+          </div>
+          <div class="meter" aria-hidden="true"><span data-checklist-meter></span></div>
+          <div class="checklist__items">
+            <label class="check-item">
+              <input type="checkbox">
+              <span>Non incollare dati personali di compagni, docenti o terzi.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox">
+              <span>Dichiarare quando un testo, un'immagine o un codice sono stati prodotti con l'IA.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox">
+              <span>Verificare fatti, citazioni e fonti su più fonti affidabili.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox">
+              <span>Usare l'IA per esercitarsi e chiedere spiegazioni, non per sostituire il ragionamento.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox">
+              <span>Rispettare copyright, licenze e il lavoro degli altri.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox">
+              <span>Segnalare contenuti dannosi o comportamenti scorretti a un adulto responsabile.</span>
+            </label>
+          </div>
+          <p class="checklist__done" data-checklist-done hidden>Hai spuntato tutte le pratiche. Ricordale anche fuori dalla scuola.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="glossario" aria-labelledby="glossary-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Glossario</p>
+        <h2 id="glossary-title">Parole per capire e discutere</h2>
+        <p>Cerca un termine o filtra per categoria. Il glossario è pensato per la scuola e per il dibattito pubblico: definizioni brevi, senza gergo inutile.</p>
+      </div>
+
+      <div class="glossary" data-glossary>
+        <div class="glossary__toolbar">
+          <label class="search-field" for="glossary-search">
+            <span class="sr-only">Cerca nel glossario</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="glossary-search" type="search" placeholder="Cerca un termine…" data-glossary-search autocomplete="off">
+            <button class="search-clear" type="button" data-glossary-clear aria-label="Cancella la ricerca" hidden>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </label>
+          <div class="filter-chips" role="group" aria-label="Filtra il glossario per categoria">
+            <button class="chip is-active" type="button" data-glossary-filter="all" aria-pressed="true">Tutti <span data-filter-count>18</span></button>
+            <button class="chip" type="button" data-glossary-filter="normativa" aria-pressed="false">Normativa <span data-filter-count>4</span></button>
+            <button class="chip" type="button" data-glossary-filter="etica" aria-pressed="false">Etica <span data-filter-count>2</span></button>
+            <button class="chip" type="button" data-glossary-filter="tecnica" aria-pressed="false">Tecnica <span data-filter-count>9</span></button>
+            <button class="chip" type="button" data-glossary-filter="sicurezza" aria-pressed="false">Sicurezza <span data-filter-count>2</span></button>
+            <button class="chip" type="button" data-glossary-filter="ambiente" aria-pressed="false">Ambiente <span data-filter-count>1</span></button>
+          </div>
+        </div>
+
+        <p class="glossary__status" data-glossary-status aria-live="polite"><span data-glossary-total>18</span> termini nel glossario</p>
+
+        <div class="glossary__grid">
+          <article class="glossary-item" data-glossary-item data-category="normativa">
+            <div class="glossary-item__head"><h3>AI Act</h3><span class="tag tag--normativa">Normativa</span></div>
+            <p>Regolamento europeo sull'intelligenza artificiale. Classifica i sistemi per livello di rischio e prevede obblighi di trasparenza, documentazione e sorveglianza umana.</p>
+          </article>
+          <article class="glossary-item" data-glossary-item data-category="tecnica">
+            <div class="glossary-item__head"><h3>Algoritmo</h3><span class="tag tag--tecnica">Tecnica</span></div>
+            <p>Sequenza finita di istruzioni per risolvere un problema o produrre un risultato. Un modello di IA è un tipo particolare di algoritmo addestrato sui dati.</p>
+          </article>
+          <article class="glossary-item" data-glossary-item data-category="tecnica">
+            <div class="glossary-item__head"><h3>Allucinazione</h3><span class="tag tag--tecnica">Tecnica</span></div>
+            <p>Risposta plausibile ma falsa o non verificabile. Il modello genera testo coerente senza avere una garanzia di verità sui fatti.</p>
+          </article>
+          <article class="glossary-item" data-glossary-item data-category="etica">
+            <div class="glossary-item__head"><h3>Bias</h3><span class="tag tag--etica">Etica</span></div>
+            <p>Distorsione sistematica che può produrre svantaggi o stereotipi. Deriva dai dati, dalle scelte di progettazione e dal contesto d'uso.</p>
+          </article>
+          <article class="glossary-item" data-glossary-item data-category="tecnica">
+            <div class="glossary-item__head"><h3>Chatbot</h3><span class="tag tag--tecnica">Tecnica</span></div>
+            <p>Interfaccia conversazionale che risponde a messaggi in linguaggio naturale. Può essere basata su un LLM, su regole o su una combinazione di sistemi.</p>
+          </article>
+          <article class="glossary-item" data-glossary-item data-category="normativa">
+            <div class="glossary-item__head"><h3>Copyright</h3><span class="tag tag--normativa">Normativa</span></div>
+            <p>Diritto d'autore che protegge opere originali. L'uso di contenuti per l'addestramento e la titolarità degli output sono questioni giuridiche complesse.</p>
+          </article>
+          <article class="glossary-item" data-glossary-item data-category="tecnica">
+            <div class="glossary-item__head"><h3>Dataset</h3><span class="tag tag--tecnica">Tecnica</span></div>
+            <p>Raccolta strutturata di dati usata per addestrare, validare o valutare un modello. La sua qualità e composizione influenzano il comportamento del sistema.</p>
+          </article>
+          <article class="glossary-item" data-glossary-item data-category="sicurezza">
+            <div class="glossary-item__head"><h3>Deepfake</h3><span class="tag tag--sicurezza">Sicurezza</span></div>
+            <p>Contenuto audio, video o immagine sintetico che imita una persona o una scena. Può essere usato per disinformazione, frodi o molestie.</p>
+          </article>
+          <article class="glossary-item" data-glossary-item data-category="normativa">
+            <div class="glossary-item__head"><h3>GDPR</h3><span class="tag tag--normativa">Normativa</span></div>
+            <p>Regolamento generale dell'UE sulla protezione dei dati personali, applicabile dal 2018. Stabilisce diritti, obblighi e principi per il trattamento dei dati.</p>
+          </article>
+          <article class="glossary-item" data-glossary-item data-category="tecnica">
+            <div class="glossary-item__head"><h3>LLM</h3><span class="tag tag--tecnica">Tecnica</span></div>
+            <p>Large Language Model: modello linguistico di grandi dimensioni addestrato su enormi quantità di testo per prevedere e generare token.</p>
+          </article>
+          <article class="glossary-item" data-glossary-item data-category="tecnica">
+            <div class="glossary-item__head"><h3>Open source / open weights</h3><span class="tag tag--tecnica">Tecnica</span></div>
+            <p>Un modello può rendere disponibili codice, pesi o dati con licenze diverse. «Pesi aperti» non significa automaticamente «open source» secondo ogni definizione.</p>
+          </article>
+          <article class="glossary-item" data-glossary-item data-category="sicurezza">
+            <div class="glossary-item__head"><h3>Prompt injection</h3><span class="tag tag--sicurezza">Sicurezza</span></div>
+            <p>Tecnica con cui si inseriscono istruzioni malevole in un testo letto dal modello, per fargli ignorare le regole o compiere azioni indesiderate.</p>
+          </article>
+          <article class="glossary-item" data-glossary-item data-category="normativa">
+            <div class="glossary-item__head"><h3>Privacy</h3><span class="tag tag--normativa">Normativa</span></div>
+            <p>Diritto alla riservatezza e al controllo sui propri dati personali. Include la possibilità di sapere, correggere e cancellare informazioni che ci riguardano.</p>
+          </article>
+          <article class="glossary-item" data-glossary-item data-category="tecnica">
+            <div class="glossary-item__head"><h3>RAG</h3><span class="tag tag--tecnica">Tecnica</span></div>
+            <p>Retrieval-Augmented Generation: il sistema cerca documenti pertinenti e li inserisce nel contesto prima di generare la risposta, per ancorarla a fonti.</p>
+          </article>
+          <article class="glossary-item" data-glossary-item data-category="tecnica">
+            <div class="glossary-item__head"><h3>Token</h3><span class="tag tag--tecnica">Tecnica</span></div>
+            <p>Unità minima in cui il testo viene segmentato per il modello. Può corrispondere a una parola, a un pezzo di parola o a un segno di punteggiatura.</p>
+          </article>
+          <article class="glossary-item" data-glossary-item data-category="etica">
+            <div class="glossary-item__head"><h3>Trasparenza</h3><span class="tag tag--etica">Etica</span></div>
+            <p>Principio per cui le persone dovrebbero sapere quando interagiscono con un'IA, quali dati sono usati e quali limiti ha il sistema.</p>
+          </article>
+          <article class="glossary-item" data-glossary-item data-category="tecnica">
+            <div class="glossary-item__head"><h3>Addestramento</h3><span class="tag tag--tecnica">Tecnica</span></div>
+            <p>Processo con cui un modello regola i propri parametri sui dati. Comprende pre-training, fine-tuning e possibili fasi di allineamento.</p>
+          </article>
+          <article class="glossary-item" data-glossary-item data-category="ambiente">
+            <div class="glossary-item__head"><h3>Impronta ambientale</h3><span class="tag tag--ambiente">Ambiente</span></div>
+            <p>Insieme degli impatti di un sistema: consumo di energia e acqua, emissioni, materiali e rifiuti elettronici lungo tutto il ciclo di vita.</p>
+          </article>
+        </div>
+
+        <p class="glossary-empty" data-glossary-empty hidden>Nessun termine trovato. Prova con un'altra parola o cambia categoria.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="quiz-civics" aria-labelledby="quiz-civics-title">
+    <div class="container container--narrow">
+      <div class="section-head">
+        <p class="eyebrow">Verifica</p>
+        <h2 id="quiz-civics-title">Cinque domande di educazione civica</h2>
+        <p>Qui non basta ricordare una definizione: serve collegare norme, diritti e scelte quotidiane.</p>
+      </div>
+
+      <div class="quiz reveal" data-quiz>
+        <div class="quiz__head">
+          <div>
+            <span class="quiz__kicker">Quiz · Educazione civica</span>
+            <h3>Norme, diritti e responsabilità</h3>
+          </div>
+          <span class="quiz__count">5 domande</span>
+        </div>
+
+        <fieldset class="quiz-question" data-question data-correct="b" data-explanation="L'AI Act segue un approccio basato sul rischio: vieta alcune pratiche, impone requisiti stringenti ai sistemi ad alto rischio e obblighi di trasparenza a quelli a rischio limitato.">
+          <legend class="quiz-prompt"><span class="quiz-index">01</span> Su quale criterio si basa l'AI Act europeo?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="civ-q1" value="a"><span class="quiz-option-text"><b>A</b> Sul numero di parametri del modello</span></label>
+            <label class="quiz-option"><input type="radio" name="civ-q1" value="b"><span class="quiz-option-text"><b>B</b> Sul livello di rischio del sistema</span></label>
+            <label class="quiz-option"><input type="radio" name="civ-q1" value="c"><span class="quiz-option-text"><b>C</b> Sulla nazionalità dell'utente</span></label>
+            <label class="quiz-option"><input type="radio" name="civ-q1" value="d"><span class="quiz-option-text"><b>D</b> Sul colore dell'interfaccia</span></label>
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-question data-correct="a" data-explanation="Il GDPR tutela i dati personali e riconosce diritti come accesso, rettifica, cancellazione, limitazione e opposizione. Le decisioni automatizzate con effetti significativi richiedono tutele specifiche.">
+          <legend class="quiz-prompt"><span class="quiz-index">02</span> Quale affermazione sul GDPR è corretta?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="civ-q2" value="a"><span class="quiz-option-text"><b>A</b> Riconosce diritti sui dati personali e impone obblighi a chi li tratta</span></label>
+            <label class="quiz-option"><input type="radio" name="civ-q2" value="b"><span class="quiz-option-text"><b>B</b> Vieta ogni uso dell'intelligenza artificiale</span></label>
+            <label class="quiz-option"><input type="radio" name="civ-q2" value="c"><span class="quiz-option-text"><b>C</b> Si applica solo ai computer pubblici</span></label>
+            <label class="quiz-option"><input type="radio" name="civ-q2" value="d"><span class="quiz-option-text"><b>D</b> Riguarda solo le immagini</span></label>
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-question data-correct="c" data-explanation="Prima di inserire dati in un chatbot, chiediti se sono necessari e se riguardano altre persone. La minimizzazione e l'anonimizzazione riducono i rischi per la privacy.">
+          <legend class="quiz-prompt"><span class="quiz-index">03</span> Cosa fare con dati personali di compagni o docenti prima di usarli in un prompt?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="civ-q3" value="a"><span class="quiz-option-text"><b>A</b> Inserirli comunque: il chatbot è sicuro</span></label>
+            <label class="quiz-option"><input type="radio" name="civ-q3" value="b"><span class="quiz-option-text"><b>B</b> Aggiungere solo il cognome</span></label>
+            <label class="quiz-option"><input type="radio" name="civ-q3" value="c"><span class="quiz-option-text"><b>C</b> Evitarli, anonimizzarli e seguire le regole dell'istituto</span></label>
+            <label class="quiz-option"><input type="radio" name="civ-q3" value="d"><span class="quiz-option-text"><b>D</b> Pubblicarli prima su un social</span></label>
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-question data-correct="d" data-explanation="Il bias non è solo un errore tecnico: nasce da dati, scelte di progettazione e uso, e può produrre discriminazioni. Affrontarlo richiede trasparenza, valutazione e partecipazione pubblica.">
+          <legend class="quiz-prompt"><span class="quiz-index">04</span> Perché il bias è una questione di educazione civica?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="civ-q4" value="a"><span class="quiz-option-text"><b>A</b> Perché riguarda solo i programmatori</span></label>
+            <label class="quiz-option"><input type="radio" name="civ-q4" value="b"><span class="quiz-option-text"><b>B</b> Perché si risolve cancellando la cache</span></label>
+            <label class="quiz-option"><input type="radio" name="civ-q4" value="c"><span class="quiz-option-text"><b>C</b> Perché è un problema solo di velocità</span></label>
+            <label class="quiz-option"><input type="radio" name="civ-q4" value="d"><span class="quiz-option-text"><b>D</b> Perché può produrre discriminazioni e richiede scelte collettive</span></label>
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-question data-correct="b" data-explanation="Non tutto ciò che è online è liberamente riutilizzabile. Licenze, eccezioni e diritti morali vanno verificati; per opere e dati di terzi è necessario informarsi prima di usarli o pubblicarli.">
+          <legend class="quiz-prompt"><span class="quiz-index">05</span> Qual è un comportamento corretto rispetto al copyright?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="civ-q5" value="a"><span class="quiz-option-text"><b>A</b> Usare qualsiasi immagine trovata online senza citare</span></label>
+            <label class="quiz-option"><input type="radio" name="civ-q5" value="b"><span class="quiz-option-text"><b>B</b> Verificare licenze e fonti prima di riutilizzare un'opera</span></label>
+            <label class="quiz-option"><input type="radio" name="civ-q5" value="c"><span class="quiz-option-text"><b>C</b> Attribuire un'opera generata a una persona reale</span></label>
+            <label class="quiz-option"><input type="radio" name="civ-q5" value="d"><span class="quiz-option-text"><b>D</b> Copiare un testo cambiando solo una parola</span></label>
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+
+        <div class="quiz-actions">
+          <button class="btn btn--primary" type="button" data-quiz-check>Verifica risposte</button>
+          <button class="btn btn--ghost" type="button" data-quiz-reset hidden>Riprova</button>
+        </div>
+
+        <div class="quiz-result" data-quiz-result aria-live="polite" hidden>
+          <div class="quiz-scoreline">
+            <strong data-quiz-score>0/5</strong>
+            <span data-quiz-percent>0%</span>
+          </div>
+          <div class="meter" aria-hidden="true"><span data-quiz-meter></span></div>
+          <p class="quiz-message" data-quiz-message></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <nav class="page-pager" data-pager aria-label="Navigazione tra le pagine"></nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-aura" aria-hidden="true"></div>
+  <div class="container footer-main">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html" aria-label="Inside LLMs, torna alla home">
+        <img class="brand-logo" src="../assets/icons/logo.svg" alt="" width="34" height="34">
+        <span class="brand-name">inside<span>llms</span></span>
+      </a>
+      <p>Un percorso didattico per capire come funzionano i Large Language Models, dal transformer alle responsabilità di cittadinanza digitale.</p>
+    </div>
+    <div class="footer-signoff">
+      <p class="footer-meta">© <span data-year>2026</span> Inside LLMs</p>
+      <p class="footer-signoff__note">Contenuti didattici · Educazione civica digitale</p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>I dati tecnici sono ordini di grandezza a scopo didattico e possono variare. Le simulazioni non rappresentano misurazioni reali.</p>
+    <button class="to-top" type="button" data-to-top aria-label="Torna all'inizio della pagina">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      <span>Torna su</span>
+    </button>
+  </div>
+  <span class="footer-watermark" aria-hidden="true">inside llms</span>
+</footer>
+
+</body>
+</html>

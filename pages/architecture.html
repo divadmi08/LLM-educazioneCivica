@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Architettura di un LLM — Transformer e attenzione | Inside LLMs</title>
+  <meta name="description" content="Come funziona un transformer: token, embedding, self-attention, feed-forward, logit e campionamento spiegati con un diagramma interattivo e un quiz.">
+  <meta name="author" content="Progetto Inside LLMs">
+  <meta name="theme-color" content="#060a13">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="Inside LLMs">
+  <meta property="og:title" content="Architettura di un LLM — Transformer e attenzione | Inside LLMs">
+  <meta property="og:description" content="Come funziona un transformer: token, embedding, self-attention, feed-forward, logit e campionamento spiegati con un diagramma interattivo e un quiz.">
+  <meta property="og:image" content="../assets/images/og-cover.svg">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script defer src="../js/navigation.js"></script>
+  <script defer src="../js/animations.js"></script>
+  <script defer src="../js/diagrams.js"></script>
+  <script defer src="../js/quiz.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/main.js"></script>
+</head>
+<body data-page="architecture">
+<a class="skip-link" href="#main">Salta al contenuto</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html" aria-label="Inside LLMs, torna alla home">
+      <img class="brand-logo" src="../assets/icons/logo.svg" alt="" width="34" height="34">
+      <span class="brand-name">inside<span>llms</span></span>
+    </a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Apri il menu di navigazione">
+      <span class="nav-toggle-box" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Navigazione principale">
+      <ul class="nav-list">
+          <li><a class="nav-link" data-nav="home" href="../index.html">Home</a></li>
+          <li><a class="nav-link is-active" aria-current="page" data-nav="architecture" href="architecture.html">Architettura</a></li>
+          <li><a class="nav-link" data-nav="training" href="training.html">Training</a></li>
+          <li><a class="nav-link" data-nav="hardware" href="hardware.html">Hardware</a></li>
+          <li><a class="nav-link" data-nav="limitations" href="limitations.html">Limiti</a></li>
+          <li><a class="nav-link" data-nav="security" href="security.html">Sicurezza</a></li>
+          <li><a class="nav-link" data-nav="civics" href="civics.html">Civica</a></li>
+          <li><a class="nav-link" data-nav="future" href="future.html">Futuro</a></li>
+          <li data-behind-lock hidden><a class="nav-link" data-nav="behind" href="behind.html">Dietro le quinte</a></li>
+      </ul>
+      <p class="nav-note">Un percorso per capire e discutere</p>
+    </nav>
+  </div>
+  <div class="scroll-progress" data-progress aria-hidden="true"></div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Percorso di navigazione">
+        <ol>
+          <li><a href="../index.html">Home</a></li>
+          <li aria-current="page">Architettura</li>
+        </ol>
+      </nav>
+      <p class="eyebrow"><span class="eyebrow-index">01</span> Architettura</p>
+      <h1>La macchina che prevede la parola successiva</h1>
+      <p class="lead">Un Large Language Model è una rete neurale addestrata a stimare la probabilità del prossimo token. Il cuore di questa capacità è il transformer, un'architettura basata sull'attenzione.</p>
+      <ul class="page-facts">
+        <li>Transformer · 2017</li>
+        <li>Self-attention</li>
+        <li>8 componenti interattive</li>
+        <li>Quiz finale</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="transformer-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Dentro il modello</p>
+        <h2 id="transformer-title">Il transformer in otto mosse</h2>
+        <p>Segui il percorso di un token: dalla segmentazione del testo fino al campionamento. Ogni nodo del diagramma è selezionabile con mouse, touch o tastiera.</p>
+      </div>
+
+      <div class="diagram-shell reveal" data-diagram="transformer">
+        <div class="diagram-canvas">
+          <svg viewBox="0 0 780 550" role="group" aria-label="Diagramma interattivo dell'architettura transformer" font-family="Segoe UI, system-ui, sans-serif">
+            <defs>
+              <marker id="archArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 10 5 0 10Z" fill="#7c94c4"></path>
+              </marker>
+            </defs>
+            <text class="diagram-label" x="16" y="26">FLUSSO DI UN TOKEN</text>
+
+            <path class="diagram-link diagram-link--main" d="M420 74v18" marker-end="url(#archArrow)"></path>
+            <path class="diagram-link diagram-link--main" d="M420 154v18" marker-end="url(#archArrow)"></path>
+            <path class="diagram-link diagram-link--main" d="M420 254v28" marker-end="url(#archArrow)"></path>
+            <path class="diagram-link diagram-link--main" d="M420 354v28" marker-end="url(#archArrow)"></path>
+            <path class="diagram-link diagram-link--main" d="M420 444v18" marker-end="url(#archArrow)"></path>
+            <path class="diagram-link" d="M580 123h-70" marker-end="url(#archArrow)"></path>
+            <path class="diagram-link" d="M220 213h110" marker-end="url(#archArrow)"></path>
+            <path class="diagram-link" d="M220 318h110" marker-end="url(#archArrow)"></path>
+
+            <g class="diagram-node" data-diagram-node="tokens" tabindex="0" role="button" aria-label="Dettagli: tokenizzazione">
+              <rect x="330" y="18" width="180" height="56" rx="12" fill="#101c33" stroke="rgba(69,227,255,.45)"></rect>
+              <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="600" fill="#eaf1fd">Token</text>
+              <text x="420" y="60" text-anchor="middle" font-size="11" fill="#8fa2c4">testo segmentato</text>
+            </g>
+
+            <g class="diagram-node" data-diagram-node="embedding" tabindex="0" role="button" aria-label="Dettagli: embedding">
+              <rect x="330" y="92" width="180" height="62" rx="12" fill="#101c33" stroke="rgba(155,140,255,.45)"></rect>
+              <text x="420" y="116" text-anchor="middle" font-size="14" font-weight="600" fill="#eaf1fd">Embedding</text>
+              <text x="420" y="134" text-anchor="middle" font-size="11" fill="#8fa2c4">vettori densi</text>
+            </g>
+
+            <g class="diagram-node" data-diagram-node="position" tabindex="0" role="button" aria-label="Dettagli: codifica posizionale">
+              <rect x="580" y="92" width="180" height="62" rx="12" fill="#101c33" stroke="rgba(84,242,176,.45)"></rect>
+              <text x="670" y="116" text-anchor="middle" font-size="14" font-weight="600" fill="#eaf1fd">Posizione</text>
+              <text x="670" y="134" text-anchor="middle" font-size="11" fill="#8fa2c4">ordine dei token</text>
+            </g>
+
+            <g class="diagram-node" data-diagram-node="attention" tabindex="0" role="button" aria-label="Dettagli: self-attention multi-head">
+              <rect x="330" y="172" width="180" height="82" rx="12" fill="#0e1a30" stroke="rgba(69,227,255,.75)"></rect>
+              <text x="420" y="198" text-anchor="middle" font-size="14" font-weight="600" fill="#45e3ff">Self-attention</text>
+              <text x="420" y="217" text-anchor="middle" font-size="11" fill="#8fa2c4">Q · K · V</text>
+              <text x="420" y="235" text-anchor="middle" font-size="11" fill="#8fa2c4">multi-head</text>
+            </g>
+
+            <g class="diagram-node" data-diagram-node="norm" tabindex="0" role="button" aria-label="Dettagli: residui e normalizzazione">
+              <rect x="40" y="172" width="180" height="182" rx="12" fill="#101c33" stroke="rgba(255,194,102,.45)"></rect>
+              <text x="130" y="248" text-anchor="middle" font-size="14" font-weight="600" fill="#eaf1fd">Residui + norm</text>
+              <text x="130" y="268" text-anchor="middle" font-size="11" fill="#8fa2c4">stabilità del gradiente</text>
+              <text x="130" y="286" text-anchor="middle" font-size="11" fill="#8fa2c4">dopo attenzione e FFN</text>
+            </g>
+
+            <g class="diagram-node" data-diagram-node="ffn" tabindex="0" role="button" aria-label="Dettagli: rete feed-forward">
+              <rect x="330" y="282" width="180" height="72" rx="12" fill="#101c33" stroke="rgba(155,140,255,.55)"></rect>
+              <text x="420" y="307" text-anchor="middle" font-size="14" font-weight="600" fill="#eaf1fd">Feed-forward</text>
+              <text x="420" y="326" text-anchor="middle" font-size="11" fill="#8fa2c4">trasformazione</text>
+            </g>
+
+            <g class="diagram-node" data-diagram-node="logits" tabindex="0" role="button" aria-label="Dettagli: logit sul vocabolario">
+              <rect x="330" y="382" width="180" height="62" rx="12" fill="#101c33" stroke="rgba(69,227,255,.45)"></rect>
+              <text x="420" y="406" text-anchor="middle" font-size="14" font-weight="600" fill="#eaf1fd">Logit</text>
+              <text x="420" y="424" text-anchor="middle" font-size="11" fill="#8fa2c4">punteggi grezzi</text>
+            </g>
+
+            <g class="diagram-node" data-diagram-node="sampling" tabindex="0" role="button" aria-label="Dettagli: campionamento">
+              <rect x="330" y="462" width="180" height="62" rx="12" fill="#101c33" stroke="rgba(84,242,176,.5)"></rect>
+              <text x="420" y="486" text-anchor="middle" font-size="14" font-weight="600" fill="#eaf1fd">Campionamento</text>
+              <text x="420" y="504" text-anchor="middle" font-size="11" fill="#8fa2c4">temperatura · top-p</text>
+            </g>
+
+            <g class="diagram-steps" aria-hidden="true">
+              <text x="306" y="38" text-anchor="end">01</text>
+              <text x="306" y="115" text-anchor="end">02</text>
+              <text x="306" y="205" text-anchor="end">03</text>
+              <text x="306" y="310" text-anchor="end">04</text>
+              <text x="306" y="405" text-anchor="end">05</text>
+              <text x="306" y="485" text-anchor="end">06</text>
+            </g>
+          </svg>
+        </div>
+        <div class="diagram-panel" data-diagram-panel aria-live="polite">
+          <span class="diagram-panel__tag" data-diagram-tag>Input</span>
+          <h3 data-diagram-title>Tokenizzazione</h3>
+          <p data-diagram-body>Il testo viene diviso in token con un algoritmo come BPE o SentencePiece. Ogni token viene mappato a un indice del vocabolario.</p>
+          <span class="diagram-panel__meta" data-diagram-meta>Esempio: «incomprensibile» può diventare più token.</span>
+          <span class="diagram-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg> Seleziona un componente</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sticky-section" aria-labelledby="token-journey-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Scorri per seguire il segnale</p>
+        <h2 id="token-journey-title">Il viaggio di un token, strato dopo strato</h2>
+        <p>Un token non salta direttamente alla risposta: attraversa una catena di trasformazioni. Scorri la pagina e osserva in quale punto del modello si trova il segnale.</p>
+      </div>
+    </div>
+
+    <div data-sticky-seq>
+      <div class="container sticky-seq__grid">
+        <div class="sticky-seq__pin">
+          <div class="journey-stage" data-seq-stage data-stage="0" aria-hidden="true">
+            <div class="journey-stage__head">
+              <span>segnale nel blocco</span>
+              <strong><span data-seq-index>01</span> / 06</strong>
+            </div>
+            <div class="journey-layers">
+              <span class="journey-layer"><i>01 · Token</i><b>id</b></span>
+              <span class="journey-layer"><i>02 · Embedding</i><b>vettore</b></span>
+              <span class="journey-layer"><i>03 · Posizione</i><b>RoPE</b></span>
+              <span class="journey-layer"><i>04 · Self-attention</i><b>pesi</b></span>
+              <span class="journey-layer"><i>05 · Feed-forward</i><b>MLP</b></span>
+              <span class="journey-layer"><i>06 · Logit</i><b>vocabolario</b></span>
+            </div>
+            <span class="journey-packet"></span>
+            <div class="journey-meter"><span></span></div>
+            <div class="journey-notes">
+              <p class="journey-note"><strong>Token</strong>Il testo viene diviso in unità e ogni unità diventa un indice del vocabolario.</p>
+              <p class="journey-note"><strong>Embedding</strong>L'indice si trasforma in un vettore denso: una posizione nello spazio dei significati appresi.</p>
+              <p class="journey-note"><strong>Posizione</strong>Il modello aggiunge informazione sull'ordine, così la stessa parola in posizioni diverse non è identica.</p>
+              <p class="journey-note"><strong>Self-attention</strong>Query, chiavi e valori calcolano quanto ogni token deve guardare gli altri.</p>
+              <p class="journey-note"><strong>Feed-forward</strong>Una rete interna trasforma ogni rappresentazione, con residui e normalizzazione a stabilizzare il segnale.</p>
+              <p class="journey-note"><strong>Logit</strong>L'ultimo stato diventa una distribuzione di probabilità sul token successivo.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sticky-seq__steps">
+          <article class="sticky-step" data-step>
+            <span class="sticky-step__index">01 / Tokenizzazione</span>
+            <h3>Da caratteri a numeri</h3>
+            <p>Il modello non vede lettere: vede ID. Un algoritmo come BPE divide il testo in sottoparole frequenti, così «incomprensibile» può diventare più token.</p>
+            <p class="note">La tokenizzazione è una scelta di progetto: influisce su costi, lingue supportate e lunghezza del contesto.</p>
+          </article>
+          <article class="sticky-step" data-step>
+            <span class="sticky-step__index">02 / Embedding</span>
+            <h3>Il significato diventa geometria</h3>
+            <p>Ogni token viene mappato in un vettore di centinaia o migliaia di dimensioni. Parole usate in contesti simili tendono a trovarsi vicine in questo spazio.</p>
+            <p class="note">Le dimensioni non hanno un'etichetta leggibile: sono direzioni apprese durante l'addestramento.</p>
+          </article>
+          <article class="sticky-step" data-step>
+            <span class="sticky-step__index">03 / Posizione</span>
+            <h3>Senza ordine non c'è frase</h3>
+            <p>La self-attention da sola è invariante all'ordine. La codifica posizionale — oggi spesso RoPE — inserisce l'informazione sulla posizione nelle rotazioni di query e chiavi.</p>
+            <p class="note">«Il cane morde l'uomo» e «l'uomo morde il cane» contengono gli stessi token, ma non lo stesso significato.</p>
+          </article>
+          <article class="sticky-step" data-step>
+            <span class="sticky-step__index">04 / Self-attention</span>
+            <h3>Ogni token guarda gli altri</h3>
+            <p>Query, chiavi e valori producono pesi di attenzione. Il token «è» può concentrarsi su «gatto» per capire a chi si riferisce un aggettivo.</p>
+            <p class="note">Multi-head attention ripete il calcolo su più proiezioni: ogni testa può seguire una relazione diversa.</p>
+          </article>
+          <article class="sticky-step" data-step>
+            <span class="sticky-step__index">05 / Feed-forward</span>
+            <h3>Trasformare, poi stabilizzare</h3>
+            <p>Dopo l'attenzione, una rete feed-forward elabora ogni rappresentazione. Connessioni residue e normalizzazione mantengono il segnale stabile attraverso molti strati.</p>
+            <p class="note">Impilare blocchi aumenta la capacità del modello, ma anche costo di calcolo e difficoltà di addestramento.</p>
+          </article>
+          <article class="sticky-step" data-step>
+            <span class="sticky-step__index">06 / Campionamento</span>
+            <h3>Una probabilità, non una certezza</h3>
+            <p>L'ultimo strato proietta lo stato sul vocabolario e produce i logit. Softmax li trasforma in probabilità; la temperatura regola quanto il campionamento è creativo o prudente.</p>
+            <p class="note">Il modello genera un token alla volta: la risposta completa è il risultato di molte previsioni successive.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="attention-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Il meccanismo chiave</p>
+        <h2 id="attention-title">L'attenzione, in pratica</h2>
+        <p>L'attenzione permette a ogni token di pesare le informazioni degli altri token. Prova a selezionare una parola della frase: il pannello mostra un esempio semplificato di pesi di attenzione.</p>
+      </div>
+
+      <div class="split">
+        <div class="card card--static reveal">
+          <div data-attention-demo>
+            <p class="eyebrow" style="margin-bottom:0.8rem">Frase di esempio</p>
+            <div class="attn-sentence" role="group" aria-label="Frase di esempio: Il gatto dorme sul divano perché è stanco">
+              <button class="attn-token" type="button" data-token="Il" aria-pressed="false">Il</button>
+              <button class="attn-token" type="button" data-token="gatto" aria-pressed="false">gatto</button>
+              <button class="attn-token" type="button" data-token="dorme" aria-pressed="false">dorme</button>
+              <button class="attn-token" type="button" data-token="sul" aria-pressed="false">sul</button>
+              <button class="attn-token" type="button" data-token="divano" aria-pressed="false">divano</button>
+              <button class="attn-token" type="button" data-token="perché" aria-pressed="false">perché</button>
+              <button class="attn-token" type="button" data-token="è" aria-pressed="false">è</button>
+              <button class="attn-token" type="button" data-token="stanco" aria-pressed="false">stanco</button>
+            </div>
+
+            <div class="attn-panel" data-attention-panel aria-live="polite">
+              <h4 data-attention-title>«gatto» presta attenzione a…</h4>
+              <p data-attention-note>Il soggetto guarda il verbo e l'aggettivo che lo descrive. In modelli reali più teste seguono relazioni diverse.</p>
+              <div class="attn-bars" data-attention-bars>
+                <div class="attn-bar-row"><span>dorme</span><div class="attn-bar"><span style="--w:.32"></span></div><span>32%</span></div>
+                <div class="attn-bar-row"><span>è</span><div class="attn-bar"><span style="--w:.21"></span></div><span>21%</span></div>
+                <div class="attn-bar-row"><span>stanco</span><div class="attn-bar"><span style="--w:.18"></span></div><span>18%</span></div>
+                <div class="attn-bar-row"><span>divano</span><div class="attn-bar"><span style="--w:.09"></span></div><span>9%</span></div>
+              </div>
+            </div>
+            <p class="note" style="margin-top:0.8rem">Esempio didattico: i pesi non provengono da un modello reale e servono solo a visualizzare il concetto.</p>
+          </div>
+        </div>
+
+        <div class="stack reveal">
+          <h3>Query, chiavi e valori</h3>
+          <p class="muted">Ogni token produce tre vettori: una <strong>query</strong> (cosa cerca), una <strong>chiave</strong> (cosa offre) e un <strong>valore</strong> (l'informazione da trasferire). Il prodotto scalare tra query e chiavi misura la rilevanza; i pesi ottenuti combinano i valori.</p>
+          <div class="callout">
+            <span class="callout__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l3-4 3 3 5-7"/></svg>
+            </span>
+            <div>
+              <strong>Formula semplificata</strong>
+              <p class="mono" style="margin-top:0.35rem;font-size:0.88rem">Attention(Q, K, V) = softmax(QK<sup>T</sup> / √d<sub>k</sub>) · V</p>
+              <p style="margin-top:0.4rem">La radice di d<sub>k</sub> mantiene i punteggi in un intervallo stabile prima di softmax.</p>
+            </div>
+          </div>
+          <p class="note">Nei modelli reali l'attenzione è <strong>multi-head</strong>: più teste in parallelo catturano relazioni sintattiche, semantiche e posizionali diverse. La maschera causale impedisce ai token di guardare il futuro.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="variants-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Oltre il blocco base</p>
+        <h2 id="variants-title">Quattro dettagli che fanno la differenza</h2>
+        <p>La descrizione di un transformer è semplice solo in apparenza. Questi elementi determinano capacità, costo e comportamento del modello.</p>
+      </div>
+
+      <div class="grid grid--4" data-stagger>
+        <article class="card reveal">
+          <span class="card__index">01 / Parallelismo</span>
+          <h3>Multi-head attention</h3>
+          <p>Più teste lavorano su proiezioni diverse di query, chiavi e valori. I risultati vengono concatenati e proiettati: il modello può seguire più relazioni contemporaneamente.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card__index">02 / Ordine</span>
+          <h3>Codifica posizionale</h3>
+          <p>Senza informazione di posizione, la self-attention è invariante all'ordine. I modelli moderni usano spesso RoPE, che codifica le posizioni nelle rotazioni di query e chiavi.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card__index">03 / Efficienza</span>
+          <h3>Mixture of Experts</h3>
+          <p>Alcuni modelli attivano solo una parte dei parametri per ogni token. Aumentano la capacità totale senza usare tutto il calcolo a ogni passaggio, ma aggiungono complessità di routing.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card__index">04 / Contesto</span>
+          <h3>Context window e KV cache</h3>
+          <p>La finestra di contesto è il numero massimo di token considerati. La cache di chiavi e valori evita di ricalcolare tutto, ma occupa memoria e cresce con la lunghezza del contesto.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="scheme-title">
+    <div class="container container--narrow">
+      <div class="reveal">
+        <p class="eyebrow">Schema di sintesi</p>
+        <h2 id="scheme-title">Un blocco, molte ripetizioni</h2>
+        <p class="muted" style="margin-top:1rem">Un modello è composto da molti blocchi transformer impilati. Ogni blocco applica attenzione, feed-forward, connessioni residue e normalizzazione. L'output dell'ultimo blocco viene proiettato sul vocabolario.</p>
+        <p class="muted" style="margin-top:0.8rem">La profondità aumenta la capacità di rappresentare relazioni complesse, ma rende il training più costoso e difficile da stabilizzare.</p>
+        <div class="callout callout--warning" style="margin-top:1.2rem">
+          <span class="callout__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+          </span>
+          <div><strong>Attenzione al mito</strong><p>«Più parametri» non significa automaticamente «più intelligente». Contano dati, architettura, addestramento, valutazione e uso.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="quiz-architecture" aria-labelledby="quiz-architecture-title">
+    <div class="container container--narrow">
+      <div class="section-head">
+        <p class="eyebrow">Verifica</p>
+        <h2 id="quiz-architecture-title">Quattro domande sull'architettura</h2>
+        <p>Rispondi senza fretta, poi leggi le spiegazioni: servono a chiarire i passaggi, non solo a dare un voto.</p>
+      </div>
+
+      <div class="quiz reveal" data-quiz>
+        <div class="quiz__head">
+          <div>
+            <span class="quiz__kicker">Quiz · Architettura</span>
+            <h3>Quanto hai chiaro il meccanismo?</h3>
+          </div>
+          <span class="quiz__count">4 domande</span>
+        </div>
+
+        <fieldset class="quiz-question" data-question data-correct="b" data-explanation="La self-attention calcola quanto ogni token deve pesare gli altri token della sequenza. È il meccanismo che permette al contesto di influenzare la rappresentazione di una parola.">
+          <legend class="quiz-prompt"><span class="quiz-index">01</span> Quale meccanismo permette a un token di considerare gli altri token della frase?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="arch-q1" value="a"><span class="quiz-option-text"><b>A</b> La tokenizzazione</span></label>
+            <label class="quiz-option"><input type="radio" name="arch-q1" value="b"><span class="quiz-option-text"><b>B</b> La self-attention</span></label>
+            <label class="quiz-option"><input type="radio" name="arch-q1" value="c"><span class="quiz-option-text"><b>C</b> La funzione di perdita</span></label>
+            <label class="quiz-option"><input type="radio" name="arch-q1" value="d"><span class="quiz-option-text"><b>D</b> Il learning rate</span></label>
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-question data-correct="b" data-explanation="Query, chiavi e valori sono tre proiezioni dello stesso input. La query esprime cosa cerca un token, la chiave cosa offre, il valore l'informazione che viene aggregata.">
+          <legend class="quiz-prompt"><span class="quiz-index">02</span> Cosa rappresentano Q, K e V nell'attenzione?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="arch-q2" value="a"><span class="quiz-option-text"><b>A</b> Tre copie identiche dell'input</span></label>
+            <label class="quiz-option"><input type="radio" name="arch-q2" value="b"><span class="quiz-option-text"><b>B</b> Query, chiavi e valori per pesare il contesto</span></label>
+            <label class="quiz-option"><input type="radio" name="arch-q2" value="c"><span class="quiz-option-text"><b>C</b> Tre modelli separati</span></label>
+            <label class="quiz-option"><input type="radio" name="arch-q2" value="d"><span class="quiz-option-text"><b>D</b> Tre funzioni di attivazione</span></label>
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-question data-correct="a" data-explanation="La self-attention da sola non conosce l'ordine delle parole. La codifica posizionale aggiunge l'informazione sulla posizione, necessaria per distinguere sequenze con gli stessi token in ordine diverso.">
+          <legend class="quiz-prompt"><span class="quiz-index">03</span> Perché serve la codifica posizionale?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="arch-q3" value="a"><span class="quiz-option-text"><b>A</b> Per dare al modello informazioni sull'ordine dei token</span></label>
+            <label class="quiz-option"><input type="radio" name="arch-q3" value="b"><span class="quiz-option-text"><b>B</b> Per ridurre il numero di parametri</span></label>
+            <label class="quiz-option"><input type="radio" name="arch-q3" value="c"><span class="quiz-option-text"><b>C</b> Per cifrare il testo di input</span></label>
+            <label class="quiz-option"><input type="radio" name="arch-q3" value="d"><span class="quiz-option-text"><b>D</b> Per eliminare la fase di tokenizzazione</span></label>
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-question data-correct="b" data-explanation="Un logit è un punteggio grezzo prodotto dal modello per ogni token del vocabolario. Softmax lo trasforma in una probabilità normalizzata; il campionamento sceglie poi il token.">
+          <legend class="quiz-prompt"><span class="quiz-index">04</span> Che cos'è un logit?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="arch-q4" value="a"><span class="quiz-option-text"><b>A</b> Una probabilità già normalizzata</span></label>
+            <label class="quiz-option"><input type="radio" name="arch-q4" value="b"><span class="quiz-option-text"><b>B</b> Un punteggio grezzo prima di softmax</span></label>
+            <label class="quiz-option"><input type="radio" name="arch-q4" value="c"><span class="quiz-option-text"><b>C</b> Un token speciale</span></label>
+            <label class="quiz-option"><input type="radio" name="arch-q4" value="d"><span class="quiz-option-text"><b>D</b> Un tipo di connessione residua</span></label>
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+
+        <div class="quiz-actions">
+          <button class="btn btn--primary" type="button" data-quiz-check>Verifica risposte</button>
+          <button class="btn btn--ghost" type="button" data-quiz-reset hidden>Riprova</button>
+        </div>
+
+        <div class="quiz-result" data-quiz-result aria-live="polite" hidden>
+          <div class="quiz-scoreline">
+            <strong data-quiz-score>0/4</strong>
+            <span data-quiz-percent>0%</span>
+          </div>
+          <div class="meter" aria-hidden="true"><span data-quiz-meter></span></div>
+          <p class="quiz-message" data-quiz-message></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <nav class="page-pager" data-pager aria-label="Navigazione tra le pagine"></nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-aura" aria-hidden="true"></div>
+  <div class="container footer-main">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html" aria-label="Inside LLMs, torna alla home">
+        <img class="brand-logo" src="../assets/icons/logo.svg" alt="" width="34" height="34">
+        <span class="brand-name">inside<span>llms</span></span>
+      </a>
+      <p>Un percorso didattico per capire come funzionano i Large Language Models, dal transformer alle responsabilità di cittadinanza digitale.</p>
+    </div>
+    <div class="footer-signoff">
+      <p class="footer-meta">© <span data-year>2026</span> Inside LLMs</p>
+      <p class="footer-signoff__note">Contenuti didattici · Educazione civica digitale</p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>I dati tecnici sono ordini di grandezza a scopo didattico e possono variare. Le simulazioni non rappresentano misurazioni reali.</p>
+    <button class="to-top" type="button" data-to-top aria-label="Torna all'inizio della pagina">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      <span>Torna su</span>
+    </button>
+  </div>
+  <span class="footer-watermark" aria-hidden="true">inside llms</span>
+</footer>
+
+</body>
+</html>

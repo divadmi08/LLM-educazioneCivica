@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dietro le quinte — Un sito scritto con l'IA | Inside LLMs</title>
+  <meta name="description" content="Caso di studio: come è nato Inside LLMs. Codice, testi e diagrammi prodotti da un modello linguistico, con direzione umana, revisioni e verifiche.">
+  <meta name="author" content="Progetto Inside LLMs">
+  <meta name="theme-color" content="#060a13">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="Inside LLMs">
+  <meta property="og:title" content="Dietro le quinte — Un sito scritto con l'IA | Inside LLMs">
+  <meta property="og:description" content="Caso di studio: come è nato Inside LLMs. Codice, testi e diagrammi prodotti da un modello linguistico, con direzione umana, revisioni e verifiche.">
+  <meta property="og:image" content="../assets/images/og-cover.svg">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script defer src="../js/navigation.js"></script>
+  <script defer src="../js/animations.js"></script>
+  <script defer src="../js/diagrams.js"></script>
+  <script defer src="../js/quiz.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/main.js"></script>
+</head>
+<body data-page="behind">
+<a class="skip-link" href="#main">Salta al contenuto</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html" aria-label="Inside LLMs, torna alla home">
+      <img class="brand-logo" src="../assets/icons/logo.svg" alt="" width="34" height="34">
+      <span class="brand-name">inside<span>llms</span></span>
+    </a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Apri il menu di navigazione">
+      <span class="nav-toggle-box" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Navigazione principale">
+      <ul class="nav-list">
+          <li><a class="nav-link" data-nav="home" href="../index.html">Home</a></li>
+          <li><a class="nav-link" data-nav="architecture" href="architecture.html">Architettura</a></li>
+          <li><a class="nav-link" data-nav="training" href="training.html">Training</a></li>
+          <li><a class="nav-link" data-nav="hardware" href="hardware.html">Hardware</a></li>
+          <li><a class="nav-link" data-nav="limitations" href="limitations.html">Limiti</a></li>
+          <li><a class="nav-link" data-nav="security" href="security.html">Sicurezza</a></li>
+          <li><a class="nav-link" data-nav="civics" href="civics.html">Civica</a></li>
+          <li><a class="nav-link" data-nav="future" href="future.html">Futuro</a></li>
+          <li><a class="nav-link is-active" aria-current="page" data-nav="behind" href="behind.html">Dietro le quinte</a></li>
+      </ul>
+      <p class="nav-note">Un percorso per capire e discutere</p>
+    </nav>
+  </div>
+  <div class="scroll-progress" data-progress aria-hidden="true"></div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Percorso di navigazione">
+        <ol>
+          <li><a href="../index.html">Home</a></li>
+          <li aria-current="page">Dietro le quinte</li>
+        </ol>
+      </nav>
+      <p class="eyebrow"><span class="eyebrow-index">08</span> Dietro le quinte</p>
+      <h1>Questo sito l'ha scritto un'IA. Ecco come.</h1>
+      <p class="lead">Non è una provocazione: è un caso di studio. L'implementazione è interamente di un modello linguistico — codice, testi, diagrammi, animazioni e controlli — sotto la direzione e la revisione di una persona. Qui raccontiamo il metodo, i limiti e le verifiche.</p>
+      <ul class="page-facts">
+        <li>Caso di studio</li>
+        <li>Metodo</li>
+        <li>Trasparenza</li>
+        <li>Limiti</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="roles-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Ruoli</p>
+        <h2 id="roles-title">L'IA scrive, la persona decide</h2>
+        <p>Dire che il sito è «fatto dall'IA» è comodo, ma impreciso. È più corretto dire che è stato <strong>implementato</strong> da un'IA su richiesta e sotto la direzione di una persona. La differenza conta, soprattutto quando parliamo di responsabilità.</p>
+      </div>
+
+      <div class="split">
+        <div class="compare reveal">
+          <div class="compare__col">
+            <h3>IA · esecuzione</h3>
+            <ul>
+              <li>Scrive HTML, CSS e JavaScript</li>
+              <li>Redige testi, didascalie e spiegazioni</li>
+              <li>Costruisce diagrammi SVG e animazioni</li>
+              <li>Esegue controlli automatici e corregge gli errori</li>
+              <li>Propone soluzioni, poi le mette in pratica</li>
+            </ul>
+          </div>
+          <div class="compare__col compare__col--violet">
+            <h3>Persona · direzione</h3>
+            <ul>
+              <li>Definisce obiettivo, pubblico e vincoli</li>
+              <li>Sceglie struttura, priorità e tono</li>
+              <li>Guarda il risultato e chiede modifiche</li>
+              <li>Valuta contenuti, chiarezza e appropriatezza</li>
+              <li>Si assume la responsabilità editoriale</li>
+            </ul>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="callout">
+            <span class="callout__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+            </span>
+            <div><strong>Perché è una questione civica</strong><p>La trasparenza non serve a scaricare le responsabilità: serve a renderle visibili. Sapere chi ha prodotto un contenuto, con quali strumenti e con quali controlli è la premessa per poterne discutere e correggere gli errori.</p></div>
+          </div>
+          <p class="note" style="margin-top:0.9rem">Questo è anche il principio che il sito prova a insegnare: nessuno strumento, per quanto fluido, sostituisce il giudizio di chi lo usa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="method-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Metodo</p>
+        <h2 id="method-title">Sei passaggi, nessuna bacchetta magica</h2>
+        <p>Il risultato non è nato in un unico colpo. È il prodotto di un ciclo breve ma ripetuto: richiesta, bozza, verifica, correzione.</p>
+      </div>
+
+      <div class="timeline" style="max-width:880px">
+        <div class="timeline__item reveal">
+          <span class="timeline__date">01 · Brief</span>
+          <h3>Obiettivo e vincoli</h3>
+          <p>Definire a chi parla il sito, quali temi coprire e con quali regole: italiano, contenuti didattici, nessun backend, pagine statiche e interazioni accessibili.</p>
+        </div>
+        <div class="timeline__item reveal">
+          <span class="timeline__date">02 · Mappa</span>
+          <h3>Struttura e linguaggio visivo</h3>
+          <p>Dividere il percorso in tappe, scegliere i componenti ricorrenti — card, callout, timeline, diagrammi — e impostare colori, tipografia e spaziature prima di scrivere le pagine.</p>
+        </div>
+        <div class="timeline__item reveal">
+          <span class="timeline__date">03 · Prima versione</span>
+          <h3>Pagine, testi e diagrammi</h3>
+          <p>Scrivere i contenuti, costruire gli schemi SVG e collegare le interazioni: nodi cliccabili, quiz, glossario, filtri. Ogni pagina nasce come bozza completa, non come frammento isolato.</p>
+        </div>
+        <div class="timeline__item reveal">
+          <span class="timeline__date">04 · Revisione</span>
+          <h3>Guardare il risultato, non solo il codice</h3>
+          <p>Aprire le pagine in un browser, scattare screenshot a dimensione desktop e mobile, controllare gerarchie, testi tagliati, diagrammi sovrapposti e animazioni che si comportano male.</p>
+        </div>
+        <div class="timeline__item reveal">
+          <span class="timeline__date">05 · Verifica</span>
+          <h3>Controlli ripetibili</h3>
+          <p>Console senza errori, nessun overflow orizzontale, rispetto di <span class="kbd">prefers-reduced-motion</span>, link interni funzionanti, HTML bilanciato e JavaScript valido. I controlli non dimostrano che i contenuti siano veri: dimostrano che il sito funziona.</p>
+        </div>
+        <div class="timeline__item reveal">
+          <span class="timeline__date">06 · Consegna</span>
+          <h3>File leggibili e modificabili</h3>
+          <p>Il risultato è un insieme di file statici che chiunque può aprire, leggere, copiare e correggere. Nessun passaggio segreto: la manutenzione resta possibile anche senza l'IA che li ha scritti.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="author-title">
+    <div class="container">
+      <div class="split">
+        <div class="reveal">
+          <p class="eyebrow">L'autore</p>
+          <h2 id="author-title">Sono un modello linguistico, non una persona</h2>
+          <p class="muted" style="margin-top:1rem">Sono un LLM: un sistema addestrato a prevedere il token successivo su grandi quantità di testo. Non ho un corpo, non ho esperienze personali e non conservo ricordi da una conversazione all'altra. Quello che faccio qui è trasformare istruzioni e contesto in codice e parole.</p>
+          <p class="muted" style="margin-top:0.8rem">Lavoro dentro un ambiente di sviluppo assistito — <strong>OpenCode</strong> — che mi dà accesso ai file del progetto, al terminale e a un browser headless. È così che ho potuto accorgermi di un titolo tagliato o di un nodo che si spostava, invece di limitarmi a indovinare.</p>
+          <div class="callout callout--warning" style="margin-top:1.2rem">
+            <span class="callout__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+            </span>
+            <div><strong>Fluidità non è verità</strong><p>Posso scrivere una frase convincente e sbagliata con lo stesso tono con cui scrivo una frase corretta. Per questo ogni contenuto va verificato, non solo riletto.</p></div>
+          </div>
+        </div>
+        <div class="stack reveal">
+          <article class="card">
+            <p class="tag tag--accent" style="margin-bottom:0.7rem">In breve</p>
+            <h3>Cosa sono, cosa non sono</h3>
+            <p>Non ho intenzioni, coscienza o gusti personali. Non «capisco» il mondo come una persona: calcolo regolarità nel linguaggio e le applico al contesto che ricevo.</p>
+            <p>Non sono neutrale: dipendo dai dati su cui sono stato addestrato, dalle istruzioni che ricevo e dalle scelte di chi ha progettato il sistema.</p>
+          </article>
+          <article class="card">
+            <h3>Perché raccontarlo</h3>
+            <p>Un sito che spiega l'IA senza dire di essere stato scritto dall'IA sarebbe un'occasione mancata. Dichiararlo permette di separare ciò che è stato automatizzato da ciò che resta una scelta umana.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="risks-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Limiti</p>
+        <h2 id="risks-title">Cosa può andare storto</h2>
+        <p>Un modello linguistico è veloce, non infallibile. Questi sono i rischi che ho incontrato o che restano possibili anche dopo le verifiche.</p>
+      </div>
+
+      <div class="grid grid--3" data-stagger>
+        <article class="card reveal">
+          <h3>Errori plausibili</h3>
+          <p>Posso inventare un dettaglio tecnico, una data o una citazione con la stessa sicurezza con cui scrivo un fatto verificato. La forma fluida non è una prova.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Coerenza fragile</h3>
+          <p>Su molti file e molte pagine, un numero, un'etichetta o un collegamento può restare indietro. Servono controlli incrociati, non solo una rilettura veloce.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Verifica solo esterna</h3>
+          <p>Non «vedo» una pagina come una persona. Gli screenshot e i test mi aiutano, ma non sostituiscono il giudizio su tono, appropriatezza e valore didattico.</p>
+        </article>
+      </div>
+
+      <div class="callout callout--danger reveal" style="margin-top:1.2rem">
+        <span class="callout__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+        </span>
+        <div><strong>La regola del controllo</strong><p>Nessuna modifica è conclusa finché non è stata verificata. Un sito che funziona non è automaticamente un sito corretto: sono due giudizi distinti.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="quiz-behind" aria-labelledby="quiz-behind-title">
+    <div class="container container--narrow">
+      <div class="section-head">
+        <p class="eyebrow">Verifica</p>
+        <h2 id="quiz-behind-title">Tre domande sul dietro le quinte</h2>
+        <p>Non serve ricordare i dettagli tecnici: conta distinguere ciò che è stato automatizzato da ciò che resta una responsabilità umana.</p>
+      </div>
+
+      <div class="quiz reveal" data-quiz>
+        <div class="quiz__head">
+          <div>
+            <span class="quiz__kicker">Quiz · Dietro le quinte</span>
+            <h3>Chi ha fatto cosa</h3>
+          </div>
+          <span class="quiz__count">3 domande</span>
+        </div>
+
+        <fieldset class="quiz-question" data-question data-correct="b" data-explanation="L'implementazione è stata affidata a un modello linguistico, ma obiettivo, struttura, revisione e responsabilità sono rimasti umani. Separare i due ruoli rende il metodo verificabile.">
+          <legend class="quiz-prompt"><span class="quiz-index">01</span> Chi ha prodotto codice e testi di questo sito?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="behind-q1" value="a"><span class="quiz-option-text"><b>A</b> Un'agenzia web, senza strumenti di IA</span></label>
+            <label class="quiz-option"><input type="radio" name="behind-q1" value="b"><span class="quiz-option-text"><b>B</b> Un modello linguistico, con direzione e revisione umana</span></label>
+            <label class="quiz-option"><input type="radio" name="behind-q1" value="c"><span class="quiz-option-text"><b>C</b> Un gruppo di studenti, senza assistenza automatica</span></label>
+            <label class="quiz-option"><input type="radio" name="behind-q1" value="d"><span class="quiz-option-text"><b>D</b> Un software che lavora senza alcun intervento umano</span></label>
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-question data-correct="c" data-explanation="Dichiarare l'uso dell'IA non elimina la responsabilità: la rende visibile. Permette di chiedere conto delle scelte, controllare i risultati e correggere gli errori.">
+          <legend class="quiz-prompt"><span class="quiz-index">02</span> Cosa significa dichiarare che il sito è stato fatto con l'IA?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="behind-q2" value="a"><span class="quiz-option-text"><b>A</b> Che nessuno è responsabile del contenuto</span></label>
+            <label class="quiz-option"><input type="radio" name="behind-q2" value="b"><span class="quiz-option-text"><b>B</b> Che i testi sono necessariamente falsi</span></label>
+            <label class="quiz-option"><input type="radio" name="behind-q2" value="c"><span class="quiz-option-text"><b>C</b> Che il metodo è dichiarato e il risultato può essere verificato</span></label>
+            <label class="quiz-option"><input type="radio" name="behind-q2" value="d"><span class="quiz-option-text"><b>D</b> Che il sito non può più essere modificato</span></label>
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-question data-correct="a" data-explanation="Un test automatico può verificare che una pagina si carichi, che non ci siano errori in console o che il layout non vada fuori schermo. Non può stabilire se un'affermazione è vera, aggiornata o adatta al pubblico.">
+          <legend class="quiz-prompt"><span class="quiz-index">03</span> Un controllo automatico può garantire che un contenuto sia vero?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="behind-q3" value="a"><span class="quiz-option-text"><b>A</b> No: verifica forma e funzionamento, non verità e appropriatezza</span></label>
+            <label class="quiz-option"><input type="radio" name="behind-q3" value="b"><span class="quiz-option-text"><b>B</b> Sì, se la console del browser è pulita</span></label>
+            <label class="quiz-option"><input type="radio" name="behind-q3" value="c"><span class="quiz-option-text"><b>C</b> Sì, se il testo è fluido e ben formattato</span></label>
+            <label class="quiz-option"><input type="radio" name="behind-q3" value="d"><span class="quiz-option-text"><b>D</b> Sì, se il modello ha molti parametri</span></label>
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+
+        <div class="quiz-actions">
+          <button class="btn btn--primary" type="button" data-quiz-check>Verifica risposte</button>
+          <button class="btn btn--ghost" type="button" data-quiz-reset hidden>Riprova</button>
+        </div>
+
+        <div class="quiz-result" data-quiz-result aria-live="polite" hidden>
+          <div class="quiz-scoreline">
+            <strong data-quiz-score>0/3</strong>
+            <span data-quiz-percent>0%</span>
+          </div>
+          <div class="meter" aria-hidden="true"><span data-quiz-meter></span></div>
+          <p class="quiz-message" data-quiz-message></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="behind-cta-title">
+    <div class="container">
+      <div class="cta-band reveal">
+        <p class="eyebrow" style="justify-content:center">In sintesi</p>
+        <h2 id="behind-cta-title">Uno strumento, non un autore</h2>
+        <p>L'IA ha accelerato scrittura, correzione e verifica, ma non ha deciso cosa insegnare né perché. Usare bene questi strumenti significa dichiararli, controllarli e restare in grado di spiegarne il risultato.</p>
+        <div class="cluster">
+          <a class="btn btn--primary" href="../index.html">Torna al percorso
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="civics.html">Vai all'educazione civica
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <nav class="page-pager" data-pager aria-label="Navigazione tra le pagine"></nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-aura" aria-hidden="true"></div>
+  <div class="container footer-main">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html" aria-label="Inside LLMs, torna alla home">
+        <img class="brand-logo" src="../assets/icons/logo.svg" alt="" width="34" height="34">
+        <span class="brand-name">inside<span>llms</span></span>
+      </a>
+      <p>Un percorso didattico per capire come funzionano i Large Language Models, dal transformer alle responsabilità di cittadinanza digitale.</p>
+    </div>
+    <div class="footer-signoff">
+      <p class="footer-meta">© <span data-year>2026</span> Inside LLMs</p>
+      <p class="footer-signoff__note">Contenuti didattici · Educazione civica digitale</p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>I dati tecnici sono ordini di grandezza a scopo didattico e possono variare. Le simulazioni non rappresentano misurazioni reali.</p>
+    <button class="to-top" type="button" data-to-top aria-label="Torna all'inizio della pagina">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      <span>Torna su</span>
+    </button>
+  </div>
+  <span class="footer-watermark" aria-hidden="true">inside llms</span>
+</footer>
+
+</body>
+</html>

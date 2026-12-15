@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Come si addestra un LLM — Dati, pre-training e RLHF | Inside LLMs</title>
+  <meta name="description" content="Dalla raccolta dei dati al pre-training, dal fine-tuning all'allineamento con RLHF e DPO. Pipeline interattiva, curva di loss e quiz.">
+  <meta name="author" content="Progetto Inside LLMs">
+  <meta name="theme-color" content="#060a13">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="Inside LLMs">
+  <meta property="og:title" content="Come si addestra un LLM — Dati, pre-training e RLHF | Inside LLMs">
+  <meta property="og:description" content="Dalla raccolta dei dati al pre-training, dal fine-tuning all'allineamento con RLHF e DPO. Pipeline interattiva, curva di loss e quiz.">
+  <meta property="og:image" content="../assets/images/og-cover.svg">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script defer src="../js/navigation.js"></script>
+  <script defer src="../js/animations.js"></script>
+  <script defer src="../js/diagrams.js"></script>
+  <script defer src="../js/quiz.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/main.js"></script>
+</head>
+<body data-page="training">
+<a class="skip-link" href="#main">Salta al contenuto</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html" aria-label="Inside LLMs, torna alla home">
+      <img class="brand-logo" src="../assets/icons/logo.svg" alt="" width="34" height="34">
+      <span class="brand-name">inside<span>llms</span></span>
+    </a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Apri il menu di navigazione">
+      <span class="nav-toggle-box" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Navigazione principale">
+      <ul class="nav-list">
+          <li><a class="nav-link" data-nav="home" href="../index.html">Home</a></li>
+          <li><a class="nav-link" data-nav="architecture" href="architecture.html">Architettura</a></li>
+          <li><a class="nav-link is-active" aria-current="page" data-nav="training" href="training.html">Training</a></li>
+          <li><a class="nav-link" data-nav="hardware" href="hardware.html">Hardware</a></li>
+          <li><a class="nav-link" data-nav="limitations" href="limitations.html">Limiti</a></li>
+          <li><a class="nav-link" data-nav="security" href="security.html">Sicurezza</a></li>
+          <li><a class="nav-link" data-nav="civics" href="civics.html">Civica</a></li>
+          <li><a class="nav-link" data-nav="future" href="future.html">Futuro</a></li>
+          <li data-behind-lock hidden><a class="nav-link" data-nav="behind" href="behind.html">Dietro le quinte</a></li>
+      </ul>
+      <p class="nav-note">Un percorso per capire e discutere</p>
+    </nav>
+  </div>
+  <div class="scroll-progress" data-progress aria-hidden="true"></div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Percorso di navigazione">
+        <ol>
+          <li><a href="../index.html">Home</a></li>
+          <li aria-current="page">Addestramento</li>
+        </ol>
+      </nav>
+      <p class="eyebrow"><span class="eyebrow-index">02</span> Addestramento</p>
+      <h1>Come si insegna a una macchina a prevedere</h1>
+      <p class="lead">Un LLM non nasce con delle risposte. Impara dai dati, miliardi di volte, ad anticipare il token successivo. Poi viene istruito e allineato per diventare utile, sicuro e coerente con le richieste.</p>
+      <ul class="page-facts">
+        <li>Pre-training</li>
+        <li>SFT · RLHF · DPO</li>
+        <li>Curva di loss</li>
+        <li>6 fasi interattive</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="pipeline-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">La pipeline</p>
+        <h2 id="pipeline-title">Dai dati grezzi alla risposta allineata</h2>
+        <p>Le fasi non sono sempre lineari e i laboratori usano ricette diverse. Questo schema mostra però le tappe tipiche di un modello linguistico moderno.</p>
+      </div>
+
+      <div class="diagram-shell reveal" data-diagram="training">
+        <div class="diagram-canvas">
+          <svg viewBox="0 0 900 300" role="group" aria-label="Diagramma interattivo della pipeline di addestramento" font-family="Segoe UI, system-ui, sans-serif">
+            <defs>
+              <marker id="trainArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 10 5 0 10Z" fill="#7c94c4"></path>
+              </marker>
+            </defs>
+            <text class="diagram-label" x="18" y="30">PIPELINE DI ADDESTRAMENTO</text>
+            <text class="diagram-label" x="18" y="278">Le frecce indicano l'ordine tipico; nella pratica alcune fasi si sovrappongono o si ripetono.</text>
+
+            <path class="diagram-link" d="M148 126h18" marker-end="url(#trainArrow)"></path>
+            <path class="diagram-link" d="M294 126h18" marker-end="url(#trainArrow)"></path>
+            <path class="diagram-link" d="M440 126h18" marker-end="url(#trainArrow)"></path>
+            <path class="diagram-link" d="M586 126h18" marker-end="url(#trainArrow)"></path>
+            <path class="diagram-link" d="M732 126h18" marker-end="url(#trainArrow)"></path>
+
+            <g class="diagram-node" data-diagram-node="data" tabindex="0" role="button" aria-label="Dettagli: raccolta e filtraggio dei dati">
+              <rect x="20" y="90" width="128" height="72" rx="12" fill="#101c33" stroke="rgba(69,227,255,.45)"></rect>
+              <text x="84" y="118" text-anchor="middle" font-size="13" font-weight="600" fill="#eaf1fd">Dati</text>
+              <text x="84" y="138" text-anchor="middle" font-size="10" fill="#8fa2c4">testo e codice</text>
+            </g>
+
+            <g class="diagram-node" data-diagram-node="tokenizer" tabindex="0" role="button" aria-label="Dettagli: costruzione del vocabolario">
+              <rect x="166" y="90" width="128" height="72" rx="12" fill="#101c33" stroke="rgba(155,140,255,.45)"></rect>
+              <text x="230" y="118" text-anchor="middle" font-size="13" font-weight="600" fill="#eaf1fd">Tokenizzatore</text>
+              <text x="230" y="138" text-anchor="middle" font-size="10" fill="#8fa2c4">vocabolario</text>
+            </g>
+
+            <g class="diagram-node" data-diagram-node="pretrain" tabindex="0" role="button" aria-label="Dettagli: pre-training autoregressivo">
+              <rect x="312" y="90" width="128" height="72" rx="12" fill="#0e1a30" stroke="rgba(69,227,255,.7)"></rect>
+              <text x="376" y="118" text-anchor="middle" font-size="13" font-weight="600" fill="#45e3ff">Pre-training</text>
+              <text x="376" y="138" text-anchor="middle" font-size="10" fill="#8fa2c4">token successivo</text>
+            </g>
+
+            <g class="diagram-node" data-diagram-node="sft" tabindex="0" role="button" aria-label="Dettagli: supervised fine-tuning">
+              <rect x="458" y="90" width="128" height="72" rx="12" fill="#101c33" stroke="rgba(84,242,176,.45)"></rect>
+              <text x="522" y="118" text-anchor="middle" font-size="13" font-weight="600" fill="#eaf1fd">SFT</text>
+              <text x="522" y="138" text-anchor="middle" font-size="10" fill="#8fa2c4">istruzioni</text>
+            </g>
+
+            <g class="diagram-node" data-diagram-node="rlhf" tabindex="0" role="button" aria-label="Dettagli: allineamento con preferenze">
+              <rect x="604" y="90" width="128" height="72" rx="12" fill="#101c33" stroke="rgba(155,140,255,.5)"></rect>
+              <text x="668" y="118" text-anchor="middle" font-size="13" font-weight="600" fill="#eaf1fd">RLHF / DPO</text>
+              <text x="668" y="138" text-anchor="middle" font-size="10" fill="#8fa2c4">preferenze</text>
+            </g>
+
+            <g class="diagram-node" data-diagram-node="eval" tabindex="0" role="button" aria-label="Dettagli: valutazione e red teaming">
+              <rect x="750" y="90" width="128" height="72" rx="12" fill="#101c33" stroke="rgba(255,194,102,.45)"></rect>
+              <text x="814" y="118" text-anchor="middle" font-size="13" font-weight="600" fill="#eaf1fd">Valutazione</text>
+              <text x="814" y="138" text-anchor="middle" font-size="10" fill="#8fa2c4">test e red team</text>
+            </g>
+
+            <g font-family="Cascadia Code, Consolas, monospace" font-size="10" fill="#6f7e9c">
+              <text x="20" y="192">01</text>
+              <text x="166" y="192">02</text>
+              <text x="312" y="192">03</text>
+              <text x="458" y="192">04</text>
+              <text x="604" y="192">05</text>
+              <text x="750" y="192">06</text>
+            </g>
+            <path class="diagram-link" d="M20 212h858" stroke-opacity=".15" stroke-dasharray="2 8"></path>
+          </svg>
+        </div>
+        <div class="diagram-panel" data-diagram-panel aria-live="polite">
+          <span class="diagram-panel__tag" data-diagram-tag>Fase 1</span>
+          <h3 data-diagram-title>Raccolta e filtraggio dei dati</h3>
+          <p data-diagram-body>Il pre-training usa enormi quantità di testo pubblico, libri, codice e documenti. Prima si rimuovono duplicati, spam, contenuti tossici e dati di bassa qualità.</p>
+          <span class="diagram-panel__meta" data-diagram-meta>La qualità e la composizione del corpus influenzano il comportamento del modello.</span>
+          <span class="diagram-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg> Seleziona una fase</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sticky-section" aria-labelledby="run-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">La macchina al lavoro</p>
+        <h2 id="run-title">Un training in esecuzione</h2>
+        <p>Scorri per seguire una corsa di addestramento semplificata. Il pannello resta fermo mentre le fasi cambiano: dati, batch, gradienti, validazione e allineamento.</p>
+      </div>
+    </div>
+
+    <div data-sticky-seq>
+      <div class="container sticky-seq__grid">
+        <div class="sticky-seq__pin">
+          <div class="train-console" data-train-console data-seq-stage data-stage="0" aria-hidden="true">
+            <div class="train-console__head">
+              <span><i class="train-led"></i> run · inside-llms/7b</span>
+              <span>fase <strong><span data-seq-index>01</span> / 05</strong></span>
+            </div>
+            <div class="train-console__grid">
+              <div class="train-metric"><span>Step</span><b data-metric="step">0</b></div>
+              <div class="train-metric"><span>Loss</span><b data-metric="loss">4,82</b></div>
+              <div class="train-metric"><span>Learning rate</span><b data-metric="lr">3e-4</b></div>
+            </div>
+            <div class="train-plot">
+              <svg viewBox="0 0 360 120" role="img" aria-label="Curva illustrativa della loss di training e di validazione durante le fasi di addestramento. La linea di validazione risale verso la fine, segnale di overfitting.">
+                <g>
+                  <line class="train-grid-line" x1="8" y1="24" x2="352" y2="24"></line>
+                  <line class="train-grid-line" x1="8" y1="52" x2="352" y2="52"></line>
+                  <line class="train-grid-line" x1="8" y1="80" x2="352" y2="80"></line>
+                  <line class="train-grid-line" x1="8" y1="108" x2="352" y2="108"></line>
+                  <line class="train-grid-line" x1="88" y1="18" x2="88" y2="112"></line>
+                  <line class="train-grid-line" x1="176" y1="18" x2="176" y2="112"></line>
+                  <line class="train-grid-line" x1="264" y1="18" x2="264" y2="112"></line>
+                </g>
+                <path class="train-line train-line--train" pathLength="1" d="M8 24 C60 64 150 94 352 108"></path>
+                <path class="train-line train-line--val" pathLength="1" d="M8 30 C70 74 160 96 250 102 C300 105 325 96 352 70"></path>
+                <circle class="train-dot" cx="352" cy="108" r="3.4"></circle>
+              </svg>
+              <span class="train-plot__legend" aria-hidden="true">
+                <i class="train-key train-key--train"></i> training
+                <i class="train-key train-key--val"></i> validazione
+              </span>
+              <span class="train-plot__label">loss · scala illustrativa</span>
+            </div>
+            <div class="train-stream" aria-hidden="true">
+              <span style="--d:0s">▁il</span>
+              <span style="--d:-.5s">▁modello</span>
+              <span style="--d:-1s">▁prevede</span>
+              <span style="--d:-1.5s">▁il</span>
+              <span style="--d:-2s">▁token</span>
+              <span style="--d:-2.5s">▁successivo</span>
+              <span style="--d:-3s">▁con</span>
+              <span style="--d:-3.5s">▁probabilità</span>
+            </div>
+            <div class="train-phases" aria-hidden="true">
+              <span class="train-phase">Corpus</span>
+              <span class="train-phase">Batch</span>
+              <span class="train-phase">Forward</span>
+              <span class="train-phase">Validazione</span>
+              <span class="train-phase">Allineamento</span>
+            </div>
+            <p class="train-console__status" data-train-status>Corpus filtrato: deduplicazione, qualità, licenze. Si costruisce il vocabolario BPE.</p>
+          </div>
+        </div>
+
+        <div class="sticky-seq__steps">
+          <article class="sticky-step" data-step>
+            <span class="sticky-step__index">01 / Corpus</span>
+            <h3>Prima di calcolare, scegliere i dati</h3>
+            <p>Il pre-training parte da un corpus enorme: pagine web, libri, codice, documenti. Prima del calcolo si deduplica, si filtra la qualità e si rimuovono contenuti tossici o illegali.</p>
+            <p class="note">La composizione del corpus è una decisione progettuale: incide su lingue, culture e competenze del modello.</p>
+          </article>
+          <article class="sticky-step" data-step>
+            <span class="sticky-step__index">02 / Batch</span>
+            <h3>Il testo diventa un lotto di previsioni</h3>
+            <p>Il corpus viene tokenizzato e impacchettato in sequenze. Per ogni posizione il modello deve prevedere il token successivo; la risposta corretta è già nel testo, spostata di un passo.</p>
+            <p class="note">Batch più grandi migliorano l'efficienza hardware, ma richiedono più memoria e una messa a punto attenta del learning rate.</p>
+          </article>
+          <article class="sticky-step" data-step>
+            <span class="sticky-step__index">03 / Forward e backward</span>
+            <h3>Ogni errore diventa un gradiente</h3>
+            <p>Il batch attraversa tutti i blocchi del transformer. La loss misura la distanza dalla previsione corretta; la backpropagation calcola come cambiare i pesi per ridurla.</p>
+            <p class="note">Miliardi di parametri vengono aggiornati molte volte. Per questo servono acceleratori, memoria ad alta banda e calcolo distribuito.</p>
+          </article>
+          <article class="sticky-step" data-step>
+            <span class="sticky-step__index">04 / Validazione</span>
+            <h3>Controllare ciò che non si è visto</h3>
+            <p>Periodicamente si misura la loss su dati di validazione. Se il training continua a migliorare ma la validazione peggiora, il modello sta memorizzando invece di generalizzare.</p>
+            <p class="note">Checkpoint, early stopping e valutazioni tematiche aiutano a scegliere il momento giusto per fermarsi.</p>
+          </article>
+          <article class="sticky-step" data-step>
+            <span class="sticky-step__index">05 / Allineamento</span>
+            <h3>Dalla previsione alla risposta utile</h3>
+            <p>Dopo il pre-training, esempi di istruzioni e confronti tra risposte orientano tono, utilità e sicurezza. È la fase in cui il modello impara a comportarsi come un assistente.</p>
+            <p class="note">Allineamento non significa verità: un modello può essere cortese e ben formato pur continuando a sbagliare i fatti.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="loss-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Misurare l'apprendimento</p>
+        <h2 id="loss-title">La curva di loss</h2>
+        <p>La loss misura quanto il modello è distante dalla previsione corretta. Durante il training scende; se la loss di validazione ricomincia a salire, il modello sta memorizzando invece di generalizzare.</p>
+      </div>
+
+      <div class="split">
+        <div class="chart-shell reveal" data-chart="loss">
+          <canvas width="720" height="320" role="img" aria-label="Grafico illustrativo dell'andamento della loss di training e validazione. La loss di training scende; quella di validazione scende e poi risale verso la fine, segnalando overfitting.">Grafico della loss di training e validazione.</canvas>
+          <div class="chart-legend">
+            <span><i class="legend-dot" aria-hidden="true"></i> Training loss</span>
+            <span><i class="legend-dot legend-dot--violet" aria-hidden="true"></i> Validation loss</span>
+            <span><i class="legend-dot" style="background:var(--amber)" aria-hidden="true"></i> Early stopping</span>
+          </div>
+        </div>
+
+        <div class="stack reveal">
+          <h3>Leggere il grafico</h3>
+          <p class="muted">All'inizio entrambe le curve scendono: il modello impara strutture utili. Più avanti, la loss di training continua a migliorare mentre quella di validazione peggiora. È il segnale classico di <strong>overfitting</strong>.</p>
+          <div class="grid grid--2">
+            <div class="card card--static">
+              <h4>Training loss</h4>
+              <p>Errore sui dati usati per aggiornare i pesi. Può diventare molto bassa se il modello memorizza esempi specifici.</p>
+            </div>
+            <div class="card card--static">
+              <h4>Validation loss</h4>
+              <p>Errore su dati non visti. È un indicatore più onesto della capacità di generalizzare.</p>
+            </div>
+          </div>
+          <div class="callout">
+            <span class="callout__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>
+            </span>
+            <div><strong>Early stopping</strong><p>Si interrompe il training quando la validation loss smette di migliorare. Il grafico è illustrativo: i valori reali dipendono da modello, dati e iperparametri.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="phases-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Le fasi a confronto</p>
+        <h2 id="phases-title">Chi fa cosa, con quali dati</h2>
+        <p>Pre-training, fine-tuning e allineamento non sono la stessa cosa. Cambiano dati, obiettivi e costi.</p>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <caption>Confronto semplificato tra le fasi di addestramento</caption>
+          <thead>
+            <tr>
+              <th scope="col">Fase</th>
+              <th scope="col">Dati tipici</th>
+              <th scope="col">Obiettivo</th>
+              <th scope="col">Costo relativo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pre-training</strong></td>
+              <td>Trilioni di token da web, libri, codice, documenti</td>
+              <td>Apprendere la struttura statistica del linguaggio e del mondo</td>
+              <td>Molto alto: mesi di calcolo distribuito</td>
+            </tr>
+            <tr>
+              <td><strong>Supervised fine-tuning</strong></td>
+              <td>Migliaia o milioni di coppie istruzione-risposta</td>
+              <td>Imparare il formato del dialogo e a seguire istruzioni</td>
+              <td>Medio-basso rispetto al pre-training</td>
+            </tr>
+            <tr>
+              <td><strong>RLHF / DPO</strong></td>
+              <td>Confronti tra risposte, preferenze umane, criteri di sicurezza</td>
+              <td>Allineare tono, utilità e comportamento alle preferenze</td>
+              <td>Medio, richiede annotazione e valutazione</td>
+            </tr>
+            <tr>
+              <td><strong>Valutazione</strong></td>
+              <td>Benchmark, test interni, red teaming, casi d'uso reali</td>
+              <td>Misurare capacità, rischi e regressioni</td>
+              <td>Continuo: non finisce con il rilascio</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:0.8rem">I costi sono ordini di grandezza relativi, non importi. Le ricette industriali sono più complesse di questo schema.</p>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="data-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">La materia prima</p>
+        <h2 id="data-title">I dati non sono neutri</h2>
+        <p>Ciò che il modello vede durante il training plasma ciò che saprà fare, ma anche gli errori e i pregiudizi che riprodurrà.</p>
+      </div>
+      <div class="grid grid--3" data-stagger>
+        <article class="card reveal">
+          <span class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Z"/><path d="M4 7v5c0 1.7 3.6 3 8 3s8-1.3 8-3V7"/><path d="M4 12v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5"/></svg>
+          </span>
+          <h3>Copertura e rappresentanza</h3>
+          <p>Se un gruppo, una lingua o una prospettiva è sottorappresentato, il modello può produrre risposte meno accurate o stereotipate. La composizione del corpus è una scelta progettuale.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card__icon card__icon--violet" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M6 5v14a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V5M10 9v6M14 9v6"/></svg>
+          </span>
+          <h3>Qualità e duplicati</h3>
+          <p>Spam, boilerplate, testi generati in modo automatico e duplicati possono amplificare certi pattern. Filtri e deduplicazione migliorano qualità ed efficienza.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card__icon card__icon--amber" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8l7-5 7 5M5 8v8l7 5 7-5V8"/></svg>
+          </span>
+          <h3>Diritti e privacy</h3>
+          <p>Copyright, licenze, dati personali e consenso sono questioni aperte. Un testo pubblicamente accessibile non è automaticamente libero da vincoli per l'addestramento.</p>
+        </article>
+      </div>
+      <div class="callout callout--warning reveal" style="margin-top:1.2rem">
+        <span class="callout__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+        </span>
+        <div><strong>Il modello non «copia» una enciclopedia</strong><p>Comprime pattern statistici in miliardi di parametri. Questo rende difficile ricostruire la provenienza di ogni informazione e rende necessaria una valutazione attenta delle fonti.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="alignment-title">
+    <div class="container">
+      <div class="split">
+        <div class="reveal">
+          <p class="eyebrow">Allineamento</p>
+          <h2 id="alignment-title">Non basta «saper parlare»: bisogna rispondere bene</h2>
+          <p class="muted" style="margin-top:1rem">Un modello pre-addestrato sa completare testi, ma non necessariamente segue istruzioni, resta utile o evita contenuti dannosi. Il fine-tuning e l'allineamento orientano il comportamento.</p>
+          <p class="muted" style="margin-top:0.8rem">RLHF usa un modello di ricompensa addestrato sulle preferenze umane; DPO ottimizza direttamente le coppie di risposte preferite. Entrambi dipendono dalla qualità e dai valori degli annotatori.</p>
+          <div class="callout callout--success" style="margin-top:1.2rem">
+            <span class="callout__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <div><strong>Allineamento ≠ verità</strong><p>Un modello può essere gentile, prudente e ben formato pur continuando a sbagliare i fatti. Le due dimensioni vanno valutate separatamente.</p></div>
+          </div>
+        </div>
+        <div class="compare reveal">
+          <div class="compare__col">
+            <h3>RLHF</h3>
+            <ul>
+              <li>Modello di ricompensa addestrato su confronti umani</li>
+              <li>Ottimizzazione con PPO</li>
+              <li>Più complesso da stabilizzare</li>
+              <li>Usato per tono, utilità e sicurezza</li>
+            </ul>
+          </div>
+          <div class="compare__col compare__col--violet">
+            <h3>DPO</h3>
+            <ul>
+              <li>Lavora direttamente sulle coppie preferite</li>
+              <li>Non richiede un modello di ricompensa separato</li>
+              <li>Più semplice da implementare</li>
+              <li>Dipende molto dalla qualità delle preferenze</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="quiz-training" aria-labelledby="quiz-training-title">
+    <div class="container container--narrow">
+      <div class="section-head">
+        <p class="eyebrow">Verifica</p>
+        <h2 id="quiz-training-title">Quattro domande sull'addestramento</h2>
+        <p>Distingui le fasi, gli obiettivi e gli indicatori. È il modo migliore per non confondere pre-training e allineamento.</p>
+      </div>
+
+      <div class="quiz reveal" data-quiz>
+        <div class="quiz__head">
+          <div>
+            <span class="quiz__kicker">Quiz · Addestramento</span>
+            <h3>Dati, fasi e segnali</h3>
+          </div>
+          <span class="quiz__count">4 domande</span>
+        </div>
+
+        <fieldset class="quiz-question" data-question data-correct="b" data-explanation="Nel pre-training il modello impara a prevedere il token successivo su grandi quantità di testo. Il segnale di supervisione è il testo stesso, non un'etichetta umana.">
+          <legend class="quiz-prompt"><span class="quiz-index">01</span> Qual è l'obiettivo principale del pre-training?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="train-q1" value="a"><span class="quiz-option-text"><b>A</b> Insegnare al modello a usare un'interfaccia grafica</span></label>
+            <label class="quiz-option"><input type="radio" name="train-q1" value="b"><span class="quiz-option-text"><b>B</b> Prevedere il token successivo in una sequenza</span></label>
+            <label class="quiz-option"><input type="radio" name="train-q1" value="c"><span class="quiz-option-text"><b>C</b> Correggere manualmente ogni risposta</span></label>
+            <label class="quiz-option"><input type="radio" name="train-q1" value="d"><span class="quiz-option-text"><b>D</b> Ridurre il numero di parametri a zero</span></label>
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-question data-correct="a" data-explanation="Il supervised fine-tuning usa esempi di istruzione e risposta per insegnare il formato del dialogo e il comportamento atteso. È una fase più piccola ma molto più curata del pre-training.">
+          <legend class="quiz-prompt"><span class="quiz-index">02</span> A cosa serve il supervised fine-tuning?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="train-q2" value="a"><span class="quiz-option-text"><b>A</b> A insegnare il formato istruzione-risposta con esempi curati</span></label>
+            <label class="quiz-option"><input type="radio" name="train-q2" value="b"><span class="quiz-option-text"><b>B</b> A costruire l'hardware del data center</span></label>
+            <label class="quiz-option"><input type="radio" name="train-q2" value="c"><span class="quiz-option-text"><b>C</b> A eliminare ogni possibilità di errore</span></label>
+            <label class="quiz-option"><input type="radio" name="train-q2" value="d"><span class="quiz-option-text"><b>D</b> A sostituire la tokenizzazione</span></label>
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-question data-correct="c" data-explanation="La validation loss viene calcolata su dati non usati per aggiornare i pesi. Se peggiora mentre la training loss continua a scendere, il modello sta probabilmente memorizzando invece di generalizzare.">
+          <legend class="quiz-prompt"><span class="quiz-index">03</span> Cosa indica una validation loss che ricomincia a salire?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="train-q3" value="a"><span class="quiz-option-text"><b>A</b> Che il modello è diventato più veloce</span></label>
+            <label class="quiz-option"><input type="radio" name="train-q3" value="b"><span class="quiz-option-text"><b>B</b> Che il dataset è troppo piccolo per esistere</span></label>
+            <label class="quiz-option"><input type="radio" name="train-q3" value="c"><span class="quiz-option-text"><b>C</b> Un probabile overfitting sui dati di training</span></label>
+            <label class="quiz-option"><input type="radio" name="train-q3" value="d"><span class="quiz-option-text"><b>D</b> Che la tokenizzazione è terminata</span></label>
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-question data-correct="b" data-explanation="RLHF e DPO usano preferenze umane per orientare il comportamento del modello. Non garantiscono la verità dei contenuti: allineamento e accuratezza fattuale sono obiettivi distinti.">
+          <legend class="quiz-prompt"><span class="quiz-index">04</span> Qual è lo scopo di RLHF o DPO?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="train-q4" value="a"><span class="quiz-option-text"><b>A</b> Aumentare la risoluzione dello schermo</span></label>
+            <label class="quiz-option"><input type="radio" name="train-q4" value="b"><span class="quiz-option-text"><b>B</b> Allineare il comportamento alle preferenze e ai criteri scelti</span></label>
+            <label class="quiz-option"><input type="radio" name="train-q4" value="c"><span class="quiz-option-text"><b>C</b> Garantire che ogni risposta sia vera</span></label>
+            <label class="quiz-option"><input type="radio" name="train-q4" value="d"><span class="quiz-option-text"><b>D</b> Compilare il codice del sito</span></label>
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+
+        <div class="quiz-actions">
+          <button class="btn btn--primary" type="button" data-quiz-check>Verifica risposte</button>
+          <button class="btn btn--ghost" type="button" data-quiz-reset hidden>Riprova</button>
+        </div>
+
+        <div class="quiz-result" data-quiz-result aria-live="polite" hidden>
+          <div class="quiz-scoreline">
+            <strong data-quiz-score>0/4</strong>
+            <span data-quiz-percent>0%</span>
+          </div>
+          <div class="meter" aria-hidden="true"><span data-quiz-meter></span></div>
+          <p class="quiz-message" data-quiz-message></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <nav class="page-pager" data-pager aria-label="Navigazione tra le pagine"></nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-aura" aria-hidden="true"></div>
+  <div class="container footer-main">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html" aria-label="Inside LLMs, torna alla home">
+        <img class="brand-logo" src="../assets/icons/logo.svg" alt="" width="34" height="34">
+        <span class="brand-name">inside<span>llms</span></span>
+      </a>
+      <p>Un percorso didattico per capire come funzionano i Large Language Models, dal transformer alle responsabilità di cittadinanza digitale.</p>
+    </div>
+    <div class="footer-signoff">
+      <p class="footer-meta">© <span data-year>2026</span> Inside LLMs</p>
+      <p class="footer-signoff__note">Contenuti didattici · Educazione civica digitale</p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>I dati tecnici sono ordini di grandezza a scopo didattico e possono variare. Le simulazioni non rappresentano misurazioni reali.</p>
+    <button class="to-top" type="button" data-to-top aria-label="Torna all'inizio della pagina">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      <span>Torna su</span>
+    </button>
+  </div>
+  <span class="footer-watermark" aria-hidden="true">inside llms</span>
+</footer>
+
+</body>
+</html>

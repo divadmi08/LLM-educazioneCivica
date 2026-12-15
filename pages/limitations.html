@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Limiti dei LLM — Allucinazioni, bias e contesto | Inside LLMs</title>
+  <meta name="description" content="Allucinazioni, finestre di contesto, bias, knowledge cutoff e sovra-affidamento: cosa i modelli non sanno fare e come riconoscerlo.">
+  <meta name="author" content="Progetto Inside LLMs">
+  <meta name="theme-color" content="#060a13">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="Inside LLMs">
+  <meta property="og:title" content="Limiti dei LLM — Allucinazioni, bias e contesto | Inside LLMs">
+  <meta property="og:description" content="Allucinazioni, finestre di contesto, bias, knowledge cutoff e sovra-affidamento: cosa i modelli non sanno fare e come riconoscerlo.">
+  <meta property="og:image" content="../assets/images/og-cover.svg">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script defer src="../js/navigation.js"></script>
+  <script defer src="../js/animations.js"></script>
+  <script defer src="../js/diagrams.js"></script>
+  <script defer src="../js/quiz.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/main.js"></script>
+</head>
+<body data-page="limitations">
+<a class="skip-link" href="#main">Salta al contenuto</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html" aria-label="Inside LLMs, torna alla home">
+      <img class="brand-logo" src="../assets/icons/logo.svg" alt="" width="34" height="34">
+      <span class="brand-name">inside<span>llms</span></span>
+    </a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Apri il menu di navigazione">
+      <span class="nav-toggle-box" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Navigazione principale">
+      <ul class="nav-list">
+          <li><a class="nav-link" data-nav="home" href="../index.html">Home</a></li>
+          <li><a class="nav-link" data-nav="architecture" href="architecture.html">Architettura</a></li>
+          <li><a class="nav-link" data-nav="training" href="training.html">Training</a></li>
+          <li><a class="nav-link" data-nav="hardware" href="hardware.html">Hardware</a></li>
+          <li><a class="nav-link is-active" aria-current="page" data-nav="limitations" href="limitations.html">Limiti</a></li>
+          <li><a class="nav-link" data-nav="security" href="security.html">Sicurezza</a></li>
+          <li><a class="nav-link" data-nav="civics" href="civics.html">Civica</a></li>
+          <li><a class="nav-link" data-nav="future" href="future.html">Futuro</a></li>
+          <li data-behind-lock hidden><a class="nav-link" data-nav="behind" href="behind.html">Dietro le quinte</a></li>
+      </ul>
+      <p class="nav-note">Un percorso per capire e discutere</p>
+    </nav>
+  </div>
+  <div class="scroll-progress" data-progress aria-hidden="true"></div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Percorso di navigazione">
+        <ol>
+          <li><a href="../index.html">Home</a></li>
+          <li aria-current="page">Limiti</li>
+        </ol>
+      </nav>
+      <p class="eyebrow"><span class="eyebrow-index">04</span> Limiti</p>
+      <h1>Ciò che un modello non può garantire</h1>
+      <p class="lead">Un LLM può scrivere in modo convincente anche quando sbaglia. Allucinazioni, conoscenze datate, pregiudizi e ragionamento fragile non sono difetti secondari: sono caratteristiche da conoscere per usarli responsabilmente.</p>
+      <ul class="page-facts">
+        <li>Allucinazioni</li>
+        <li>Context window</li>
+        <li>Bias</li>
+        <li>Verifica delle fonti</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="limits-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Mappa dei rischi</p>
+        <h2 id="limits-title">Sei limiti da tenere presenti</h2>
+        <p>Non sono tutti uguali: alcuni dipendono dall'architettura, altri dai dati, altri dal modo in cui il modello viene usato. Riconoscerli è il primo passo per non delegare in modo acritico.</p>
+      </div>
+
+      <div class="grid grid--3" data-stagger>
+        <article class="card reveal">
+          <div class="cluster" style="justify-content:space-between;margin-bottom:0.6rem">
+            <span class="card__index" style="margin:0">01</span>
+            <span class="tag tag--rose">Rischio alto</span>
+          </div>
+          <h3>Allucinazioni</h3>
+          <p>Il modello genera affermazioni plausibili ma false: nomi, date, citazioni, leggi o funzioni che non esistono. La forma fluida non è una prova di verità.</p>
+        </article>
+        <article class="card reveal">
+          <div class="cluster" style="justify-content:space-between;margin-bottom:0.6rem">
+            <span class="card__index" style="margin:0">02</span>
+            <span class="tag tag--amber">Tempo</span>
+          </div>
+          <h3>Conoscenza datata</h3>
+          <p>Il modello conosce il mondo fino alla data dei dati di addestramento. Eventi, prezzi, cariche politiche e normative possono essere cambiati senza che lui lo sappia.</p>
+        </article>
+        <article class="card reveal">
+          <div class="cluster" style="justify-content:space-between;margin-bottom:0.6rem">
+            <span class="card__index" style="margin:0">03</span>
+            <span class="tag tag--accent">Contesto</span>
+          </div>
+          <h3>Finestra limitata</h3>
+          <p>Il modello può considerare solo un certo numero di token. Informazioni importanti possono cadere fuori dalla finestra o perdersi in mezzo a un contesto molto lungo.</p>
+        </article>
+        <article class="card reveal">
+          <div class="cluster" style="justify-content:space-between;margin-bottom:0.6rem">
+            <span class="card__index" style="margin:0">04</span>
+            <span class="tag tag--rose">Società</span>
+          </div>
+          <h3>Bias e stereotipi</h3>
+          <p>I dati e le scelte di progettazione possono produrre generalizzazioni ingiuste su genere, etnia, lingua, disabilità o condizione sociale.</p>
+        </article>
+        <article class="card reveal">
+          <div class="cluster" style="justify-content:space-between;margin-bottom:0.6rem">
+            <span class="card__index" style="margin:0">05</span>
+            <span class="tag tag--amber">Affidabilità</span>
+          </div>
+          <h3>Ragionamento fragile</h3>
+          <p>Il modello può seguire catene logiche apparentemente corrette ma arrivare a conclusioni sbagliate, soprattutto con problemi nuovi, ambigui o a più passaggi.</p>
+        </article>
+        <article class="card reveal">
+          <div class="cluster" style="justify-content:space-between;margin-bottom:0.6rem">
+            <span class="card__index" style="margin:0">06</span>
+            <span class="tag tag--violet">Variabilità</span>
+          </div>
+          <h3>Non determinismo</h3>
+          <p>Con il campionamento, la stessa domanda può produrre risposte diverse. La creatività è utile, ma rende più difficile riprodurre e verificare un risultato.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="hallucination-title">
+    <div class="container">
+      <div class="split">
+        <div class="reveal">
+          <p class="eyebrow">Un caso concreto</p>
+          <h2 id="hallucination-title">Anatomia di un'allucinazione</h2>
+          <p class="muted" style="margin-top:1rem">Le allucinazioni sono pericolose perché assomigliano a conoscenza. Un modello può inventare un libro, un autore, una sentenza o una fonte con tutti i dettagli giusti al posto giusto.</p>
+          <p class="muted" style="margin-top:0.8rem">La domanda da fare non è «sembra credibile?», ma «posso verificarlo?». Per decisioni importanti servono fonti primarie, esperti e controlli incrociati.</p>
+          <div class="callout callout--danger" style="margin-top:1.2rem">
+            <span class="callout__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+            </span>
+            <div><strong>Mai citare una fonte senza aprirla</strong><p>Una bibliografia generata può contenere titoli, DOI o link inventati. Verifica sempre l'esistenza e il contenuto della fonte.</p></div>
+          </div>
+        </div>
+
+        <div class="card card--static reveal">
+          <p class="tag tag--accent" style="margin-bottom:0.7rem">Esempio didattico</p>
+          <h3 style="font-size:1.05rem">Domanda</h3>
+          <p style="margin-top:0.4rem">«Chi ha scritto il romanzo <em>Il giardino delle ombre lunari</em> e in che anno è uscito?»</p>
+          <div class="divider"></div>
+          <h3 style="font-size:1.05rem">Risposta plausibile del modello</h3>
+          <p style="margin-top:0.4rem">«Il romanzo è stato pubblicato nel 1987 da Elena Marchetti, autrice italiana nota per la trilogia delle stagioni. La prima edizione uscì per i tipi di una piccola casa editrice milanese.»</p>
+          <details class="accordion" style="margin-top:1rem">
+            <summary>Mostra il fact-check</summary>
+            <div class="accordion__body">
+              <p>Il romanzo e l'autrice sono inventati per questa simulazione. La risposta è costruita con elementi verosimili: un nome, un anno, un genere, una città. È proprio questa combinazione a renderla credibile.</p>
+              <p>Il modello non «sa» che il libro non esiste: sta completando un testo plausibile. Per questo la verifica esterna è indispensabile.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="context-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Contesto</p>
+        <h2 id="context-title">Quanto può «tenere a mente»?</h2>
+        <p>La finestra di contesto è il numero massimo di token che il modello può considerare in una singola richiesta. Più grande non significa automaticamente più preciso.</p>
+      </div>
+
+      <div class="split">
+        <div class="bar-chart reveal" role="img" aria-label="Confronto illustrativo delle finestre di contesto: prompt breve circa 8.000 token, documento lungo circa 128.000 token, contesto esteso oltre 1 milione di token.">
+          <div class="bar-row"><span>Prompt breve</span><div class="bar-track"><span class="bar-fill" style="--pct:10"></span></div><span class="bar-value">≈ 8k</span></div>
+          <div class="bar-row"><span>Documento lungo</span><div class="bar-track"><span class="bar-fill" style="--pct:48"></span></div><span class="bar-value">≈ 128k</span></div>
+          <div class="bar-row"><span>Contesto esteso</span><div class="bar-track"><span class="bar-fill" style="--pct:100"></span></div><span class="bar-value">1M+</span></div>
+          <p class="note">Valori illustrativi in token. Le finestre variano molto tra modelli e non sono confrontabili senza considerare costo, latenza e qualità.</p>
+        </div>
+        <div class="reveal">
+          <h3>Il fenomeno «lost in the middle»</h3>
+          <p class="muted" style="margin-top:0.7rem">Le informazioni collocate all'inizio o alla fine di un contesto molto lungo tendono a essere recuperate meglio di quelle nel mezzo. Aumentare la finestra non elimina il problema.</p>
+          <p class="muted" style="margin-top:0.8rem">Inoltre, ogni token di contesto costa memoria e calcolo. Un contesto enorme può essere più lento, più costoso e meno affidabile di una ricerca mirata su documenti pertinenti.</p>
+          <div class="callout callout--success" style="margin-top:1.2rem">
+            <span class="callout__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <div><strong>Buona pratica</strong><p>Dai al modello il contesto necessario, ben organizzato, invece di «tutto il possibile». Le istruzioni importanti vanno ripetute vicino alla richiesta finale.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="rag-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Una mitigazione, non una bacchetta magica</p>
+        <h2 id="rag-title">Recuperare prima di rispondere</h2>
+        <p>Con RAG (Retrieval-Augmented Generation) il sistema cerca documenti pertinenti in una base controllata e li inserisce nel prompt. La risposta può citare le fonti e ridurre le invenzioni.</p>
+      </div>
+
+      <figure class="figure rag-figure rag-flow reveal" data-rag-flow data-step="0">
+        <div class="rag-flow__head">
+          <span>RAG · flusso interattivo</span>
+          <span class="rag-flow__state" data-rag-state aria-live="polite">01 · La domanda viene trasformata in un vettore di ricerca</span>
+        </div>
+        <div class="rag-flow__tabs" role="tablist" aria-label="Fasi del flusso RAG">
+          <button class="rag-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="rag-canvas-limits" data-rag-step="0">Domanda</button>
+          <button class="rag-tab" type="button" role="tab" aria-selected="false" aria-controls="rag-canvas-limits" data-rag-step="1">Recupero</button>
+          <button class="rag-tab" type="button" role="tab" aria-selected="false" aria-controls="rag-canvas-limits" data-rag-step="2">Contesto</button>
+          <button class="rag-tab" type="button" role="tab" aria-selected="false" aria-controls="rag-canvas-limits" data-rag-step="3">Risposta</button>
+        </div>
+        <div class="rag-canvas" id="rag-canvas-limits" role="tabpanel" aria-label="Schema animato del flusso RAG">
+          <svg viewBox="0 0 900 360" role="img" aria-label="Schema RAG: la domanda interroga un retriever, i documenti recuperati vengono riordinati e inseriti nel prompt, il modello genera una risposta con le fonti.">
+            <defs>
+              <marker id="ragArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0 0 10 5 0 10Z" fill="#7c94c4"></path>
+              </marker>
+            </defs>
+
+            <path class="rag-path" data-rag-path="0" d="M200 80H250" marker-end="url(#ragArrow)"></path>
+            <path class="rag-path" data-rag-path="1" d="M420 80H470" marker-end="url(#ragArrow)"></path>
+            <path class="rag-path" data-rag-path="2" d="M640 80H690" marker-end="url(#ragArrow)"></path>
+            <path class="rag-path" data-rag-path="3" d="M775 112V228" marker-end="url(#ragArrow)"></path>
+            <path class="rag-path" data-rag-path="4" d="M690 260H640" marker-end="url(#ragArrow)"></path>
+            <path class="rag-path" data-rag-path="5" d="M470 260H420" marker-end="url(#ragArrow)"></path>
+            <path class="rag-path" data-rag-path="6" d="M250 260H200" marker-end="url(#ragArrow)"></path>
+
+            <g class="rag-node" data-rag-node="query">
+              <rect x="30" y="48" width="170" height="64" rx="12"></rect>
+              <text class="rag-node__tag" x="44" y="70">01 · INPUT</text>
+              <text class="rag-node__title" x="44" y="90" font-size="15">Domanda</text>
+              <text x="44" y="104" font-size="11">linguaggio naturale</text>
+            </g>
+
+            <g class="rag-node" data-rag-node="retriever">
+              <rect x="250" y="48" width="170" height="64" rx="12"></rect>
+              <text class="rag-node__tag" x="264" y="70">02 · RETRIEVER</text>
+              <text class="rag-node__title" x="264" y="90" font-size="15">Ricerca</text>
+              <text x="264" y="104" font-size="11">similarità vettoriale</text>
+            </g>
+
+            <g class="rag-node" data-rag-node="corpus">
+              <rect x="470" y="48" width="170" height="64" rx="12"></rect>
+              <text class="rag-node__tag" x="484" y="70">03 · INDICE</text>
+              <text class="rag-node__title" x="484" y="90" font-size="15">Documenti</text>
+              <g class="rag-doc">
+                <rect x="484" y="99" width="42" height="5" rx="2.5"></rect>
+                <rect x="532" y="99" width="30" height="5" rx="2.5"></rect>
+                <rect x="568" y="99" width="54" height="5" rx="2.5"></rect>
+              </g>
+            </g>
+
+            <g class="rag-node" data-rag-node="rerank">
+              <rect x="690" y="48" width="170" height="64" rx="12"></rect>
+              <text class="rag-node__tag" x="704" y="70">04 · RERANK</text>
+              <text class="rag-node__title" x="704" y="90" font-size="15">Selezione</text>
+              <text x="704" y="104" font-size="11">passaggi pertinenti</text>
+            </g>
+
+            <g class="rag-node" data-rag-node="sources">
+              <rect x="30" y="228" width="170" height="64" rx="12"></rect>
+              <text class="rag-node__tag" x="44" y="250">FONTI</text>
+              <text class="rag-node__title" x="44" y="270" font-size="15">Citazioni</text>
+              <text x="44" y="284" font-size="11">verificabili</text>
+            </g>
+
+            <g class="rag-node" data-rag-node="prompt">
+              <rect x="690" y="228" width="170" height="64" rx="12"></rect>
+              <text class="rag-node__tag" x="704" y="250">05 · PROMPT</text>
+              <text class="rag-node__title" x="704" y="270" font-size="15">Contesto</text>
+              <text x="704" y="284" font-size="11">domanda + passaggi</text>
+            </g>
+
+            <g class="rag-node" data-rag-node="model">
+              <rect x="470" y="228" width="170" height="64" rx="12"></rect>
+              <text class="rag-node__tag" x="484" y="250">06 · MODELLO</text>
+              <text class="rag-node__title" x="484" y="270" font-size="15">Generazione</text>
+              <text x="484" y="284" font-size="11">token per token</text>
+            </g>
+
+            <g class="rag-node" data-rag-node="answer">
+              <rect x="250" y="228" width="170" height="64" rx="12"></rect>
+              <text class="rag-node__tag" x="264" y="250">07 · OUTPUT</text>
+              <text class="rag-node__title" x="264" y="270" font-size="15">Risposta</text>
+              <text x="264" y="284" font-size="11">con riferimenti</text>
+            </g>
+
+            <circle class="rag-packet" data-rag-packet="0" r="4" cx="0" cy="0"></circle>
+            <circle class="rag-packet" data-rag-packet="1" r="4" cx="0" cy="0"></circle>
+            <circle class="rag-packet" data-rag-packet="2" r="4" cx="0" cy="0"></circle>
+            <circle class="rag-packet" data-rag-packet="3" r="4" cx="0" cy="0"></circle>
+            <circle class="rag-packet" data-rag-packet="4" r="4" cx="0" cy="0"></circle>
+            <circle class="rag-packet" data-rag-packet="5" r="4" cx="0" cy="0"></circle>
+            <circle class="rag-packet" data-rag-packet="6" r="4" cx="0" cy="0"></circle>
+          </svg>
+          <ol class="rag-mobile" aria-hidden="true">
+            <li><span>01</span><strong>Domanda</strong><p>Il testo diventa un vettore di ricerca.</p></li>
+            <li><span>02</span><strong>Recupero</strong><p>L'indice restituisce i passaggi più vicini.</p></li>
+            <li><span>03</span><strong>Contesto</strong><p>I passaggi migliori entrano nel prompt.</p></li>
+            <li><span>04</span><strong>Risposta</strong><p>Il modello genera e cita le fonti.</p></li>
+          </ol>
+        </div>
+        <figcaption>Retrieval-Augmented Generation: recuperare documenti prima di generare può ancorare la risposta a fonti verificabili. Seleziona una fase o lascia scorrere la simulazione.</figcaption>
+      </figure>
+
+      <div class="grid grid--2" style="margin-top:1.4rem" data-stagger>
+        <div class="reveal">
+          <p class="muted">Ma la qualità dipende dalla base documentale, dalla ricerca e dalla capacità del modello di usare i passaggi. Un documento sbagliato o un recupero impreciso può produrre una risposta sbagliata con l'aria di essere documentata.</p>
+        </div>
+        <div class="callout callout--warning reveal">
+          <span class="callout__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+          </span>
+          <div><strong>RAG non garantisce la verità</strong><p>Riduce alcune allucinazioni, ma non sostituisce il giudizio umano. Le citazioni vanno aperte e confrontate con la fonte originale.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="bias-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Giustizia</p>
+        <h2 id="bias-title">Il bias non è solo un bug tecnico</h2>
+        <p>Un modello apprende regolarità dai dati. Se i dati contengono disuguaglianze, il modello può amplificarle o renderle più difficili da vedere, perché le presenta con tono sicuro.</p>
+      </div>
+
+      <div class="grid grid--3" data-stagger>
+        <article class="card reveal">
+          <h3>Dati</h3>
+          <p>Chi è rappresentato? Quali lingue, culture e punti di vista sono sottorappresentati? Un corpus squilibrato produce un modello squilibrato.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Progettazione</h3>
+          <p>Obiettivi, criteri di allineamento e scelte di prodotto incorporano valori. «Neutrale» non significa «senza scelte»: significa spesso non dichiararle.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Uso</h3>
+          <p>Lo stesso modello può essere usato per tradurre, discriminare, educare o sorvegliare. L'impatto dipende dal contesto e dal potere di chi lo applica.</p>
+        </article>
+      </div>
+
+      <div class="callout callout--danger reveal" style="margin-top:1.2rem">
+        <span class="callout__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+        </span>
+        <div><strong>Attenzione all'effetto alone</strong><p>Una risposta fluida e sicura viene percepita come più vera. Questo è il rischio di <em>automation bias</em>: delegare all'automazione anche quando avremmo elementi per dubitare.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="quiz-limitations" aria-labelledby="quiz-limitations-title">
+    <div class="container container--narrow">
+      <div class="section-head">
+        <p class="eyebrow">Verifica</p>
+        <h2 id="quiz-limitations-title">Quattro domande sui limiti</h2>
+        <p>Riconoscere un limite è una competenza civica: permette di chiedere prove, non solo risposte.</p>
+      </div>
+
+      <div class="quiz reveal" data-quiz>
+        <div class="quiz__head">
+          <div>
+            <span class="quiz__kicker">Quiz · Limiti</span>
+            <h3>Allucinazioni, contesto e bias</h3>
+          </div>
+          <span class="quiz__count">4 domande</span>
+        </div>
+
+        <fieldset class="quiz-question" data-question data-correct="b" data-explanation="Un'allucinazione è un'affermazione plausibile ma falsa o non verificabile, generata senza l'intenzione di ingannare. La fluidità del testo non è una garanzia di accuratezza.">
+          <legend class="quiz-prompt"><span class="quiz-index">01</span> Che cos'è un'allucinazione di un LLM?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="lim-q1" value="a"><span class="quiz-option-text"><b>A</b> Un errore di connessione alla rete</span></label>
+            <label class="quiz-option"><input type="radio" name="lim-q1" value="b"><span class="quiz-option-text"><b>B</b> Un'affermazione plausibile ma falsa o non verificabile</span></label>
+            <label class="quiz-option"><input type="radio" name="lim-q1" value="c"><span class="quiz-option-text"><b>C</b> Una risposta troppo lunga</span></label>
+            <label class="quiz-option"><input type="radio" name="lim-q1" value="d"><span class="quiz-option-text"><b>D</b> Un token speciale di fine sequenza</span></label>
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-question data-correct="c" data-explanation="RAG con documenti affidabili e citazioni verificabili può ridurre le allucinazioni, ma non le elimina. La verifica delle fonti resta necessaria, soprattutto per decisioni importanti.">
+          <legend class="quiz-prompt"><span class="quiz-index">02</span> Quale pratica può ridurre il rischio di allucinazioni?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="lim-q2" value="a"><span class="quiz-option-text"><b>A</b> Chiedere al modello di «non sbagliare»</span></label>
+            <label class="quiz-option"><input type="radio" name="lim-q2" value="b"><span class="quiz-option-text"><b>B</b> Aumentare la temperatura al massimo</span></label>
+            <label class="quiz-option"><input type="radio" name="lim-q2" value="c"><span class="quiz-option-text"><b>C</b> Collegare fonti verificabili e controllare le citazioni</span></label>
+            <label class="quiz-option"><input type="radio" name="lim-q2" value="d"><span class="quiz-option-text"><b>D</b> Scrivere la domanda in maiuscolo</span></label>
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-question data-correct="a" data-explanation="Il knowledge cutoff è la data limite delle informazioni presenti nei dati di addestramento. Dopo quella data il modello può non conoscere eventi, norme o cambiamenti recenti.">
+          <legend class="quiz-prompt"><span class="quiz-index">03</span> Che cosa indica il knowledge cutoff?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="lim-q3" value="a"><span class="quiz-option-text"><b>A</b> La data limite delle conoscenze apprese durante il training</span></label>
+            <label class="quiz-option"><input type="radio" name="lim-q3" value="b"><span class="quiz-option-text"><b>B</b> Il numero massimo di utenti contemporanei</span></label>
+            <label class="quiz-option"><input type="radio" name="lim-q3" value="c"><span class="quiz-option-text"><b>C</b> La lunghezza massima di una parola</span></label>
+            <label class="quiz-option"><input type="radio" name="lim-q3" value="d"><span class="quiz-option-text"><b>D</b> Il tempo di ricarica di una GPU</span></label>
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-question data-correct="b" data-explanation="Il bias può derivare dai dati, dalle scelte di progettazione e dall'uso. Non è solo un errore tecnico: è una questione sociale che richiede valutazione, trasparenza e partecipazione.">
+          <legend class="quiz-prompt"><span class="quiz-index">04</span> Da dove può derivare un bias in un LLM?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="lim-q4" value="a"><span class="quiz-option-text"><b>A</b> Solo da un guasto hardware</span></label>
+            <label class="quiz-option"><input type="radio" name="lim-q4" value="b"><span class="quiz-option-text"><b>B</b> Da dati, scelte di progettazione e contesto d'uso</span></label>
+            <label class="quiz-option"><input type="radio" name="lim-q4" value="c"><span class="quiz-option-text"><b>C</b> Solo dalla velocità della connessione</span></label>
+            <label class="quiz-option"><input type="radio" name="lim-q4" value="d"><span class="quiz-option-text"><b>D</b> Dal colore dell'interfaccia</span></label>
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+
+        <div class="quiz-actions">
+          <button class="btn btn--primary" type="button" data-quiz-check>Verifica risposte</button>
+          <button class="btn btn--ghost" type="button" data-quiz-reset hidden>Riprova</button>
+        </div>
+
+        <div class="quiz-result" data-quiz-result aria-live="polite" hidden>
+          <div class="quiz-scoreline">
+            <strong data-quiz-score>0/4</strong>
+            <span data-quiz-percent>0%</span>
+          </div>
+          <div class="meter" aria-hidden="true"><span data-quiz-meter></span></div>
+          <p class="quiz-message" data-quiz-message></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <nav class="page-pager" data-pager aria-label="Navigazione tra le pagine"></nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-aura" aria-hidden="true"></div>
+  <div class="container footer-main">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html" aria-label="Inside LLMs, torna alla home">
+        <img class="brand-logo" src="../assets/icons/logo.svg" alt="" width="34" height="34">
+        <span class="brand-name">inside<span>llms</span></span>
+      </a>
+      <p>Un percorso didattico per capire come funzionano i Large Language Models, dal transformer alle responsabilità di cittadinanza digitale.</p>
+    </div>
+    <div class="footer-signoff">
+      <p class="footer-meta">© <span data-year>2026</span> Inside LLMs</p>
+      <p class="footer-signoff__note">Contenuti didattici · Educazione civica digitale</p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>I dati tecnici sono ordini di grandezza a scopo didattico e possono variare. Le simulazioni non rappresentano misurazioni reali.</p>
+    <button class="to-top" type="button" data-to-top aria-label="Torna all'inizio della pagina">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      <span>Torna su</span>
+    </button>
+  </div>
+  <span class="footer-watermark" aria-hidden="true">inside llms</span>
+</footer>
+
+</body>
+</html>

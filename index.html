@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inside LLMs — Capire i Large Language Models | Educazione Civica</title>
+  <meta name="description" content="Un percorso interattivo dentro i Large Language Models: architettura, addestramento, hardware, limiti, sicurezza, educazione civica, futuro e dietro le quinte.">
+  <meta name="author" content="Progetto Inside LLMs">
+  <meta name="theme-color" content="#060a13">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="Inside LLMs">
+  <meta property="og:title" content="Inside LLMs — Capire i Large Language Models | Educazione Civica">
+  <meta property="og:description" content="Un percorso interattivo dentro i Large Language Models: architettura, addestramento, hardware, limiti, sicurezza, educazione civica, futuro e dietro le quinte.">
+  <meta property="og:image" content="assets/images/og-cover.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script defer src="js/navigation.js"></script>
+  <script defer src="js/animations.js"></script>
+  <script defer src="js/diagrams.js"></script>
+  <script defer src="js/quiz.js"></script>
+  <script defer src="js/glossary.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Salta al contenuto</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Inside LLMs, torna alla home">
+      <img class="brand-logo" src="assets/icons/logo.svg" alt="" width="34" height="34">
+      <span class="brand-name">inside<span>llms</span></span>
+    </a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Apri il menu di navigazione">
+      <span class="nav-toggle-box" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Navigazione principale">
+      <ul class="nav-list">
+          <li><a class="nav-link is-active" aria-current="page" data-nav="home" href="index.html">Home</a></li>
+          <li><a class="nav-link" data-nav="architecture" href="pages/architecture.html">Architettura</a></li>
+          <li><a class="nav-link" data-nav="training" href="pages/training.html">Training</a></li>
+          <li><a class="nav-link" data-nav="hardware" href="pages/hardware.html">Hardware</a></li>
+          <li><a class="nav-link" data-nav="limitations" href="pages/limitations.html">Limiti</a></li>
+          <li><a class="nav-link" data-nav="security" href="pages/security.html">Sicurezza</a></li>
+          <li><a class="nav-link" data-nav="civics" href="pages/civics.html">Civica</a></li>
+          <li><a class="nav-link" data-nav="future" href="pages/future.html">Futuro</a></li>
+          <li data-behind-lock hidden><a class="nav-link" data-nav="behind" href="pages/behind.html">Dietro le quinte</a></li>
+      </ul>
+      <p class="nav-note">Un percorso per capire e discutere</p>
+    </nav>
+  </div>
+  <div class="scroll-progress" data-progress aria-hidden="true"></div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot-pulse" aria-hidden="true"></span> Educazione civica · Intelligenza artificiale</p>
+        <h1 id="hero-title">Dentro i <span class="gradient-text">Large Language Models</span></h1>
+        <p class="lead">Come fa una macchina a scrivere, tradurre e rispondere? Un percorso visuale dentro i modelli linguistici: dall'architettura transformer ai limiti, dalla sicurezza alle regole per una cittadinanza digitale consapevole.</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="pages/architecture.html">
+            Esplora l'architettura
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="pages/civics.html#quiz-civics">
+            Mettiti alla prova
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </a>
+        </div>
+        <ul class="hero-facts">
+          <li data-behind-sections>7 sezioni</li>
+          <li>Glossario interattivo</li>
+          <li>Quiz con correzione</li>
+          <li>Workflow GitHub Pages</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-scene">
+          <div class="hero-halo"></div>
+
+          <svg class="hero-mesh" viewBox="0 0 400 400" fill="none">
+            <line x1="40" y1="90" x2="196" y2="140"></line>
+            <line x1="196" y1="140" x2="352" y2="74"></line>
+            <line x1="352" y1="74" x2="372" y2="228"></line>
+            <line x1="372" y1="228" x2="244" y2="330"></line>
+            <line x1="244" y1="330" x2="70" y2="292"></line>
+            <line x1="70" y1="292" x2="40" y2="90"></line>
+            <line x1="196" y1="140" x2="244" y2="330"></line>
+            <line x1="196" y1="140" x2="70" y2="292"></line>
+            <line x1="70" y1="292" x2="372" y2="228"></line>
+            <line x1="40" y1="90" x2="352" y2="74"></line>
+            <circle cx="40" cy="90" r="3"></circle>
+            <circle cx="196" cy="140" r="4"></circle>
+            <circle cx="352" cy="74" r="2.5"></circle>
+            <circle cx="372" cy="228" r="3"></circle>
+            <circle cx="244" cy="330" r="2.5"></circle>
+            <circle cx="70" cy="292" r="3.5"></circle>
+          </svg>
+
+          <div class="hero-stack">
+            <div class="stack-slab is-hot" style="--i:5"><span>logit</span></div>
+            <div class="stack-slab" style="--i:4"><span>feed-forward</span></div>
+            <div class="stack-slab" style="--i:3"><span>normalizzazione</span></div>
+            <div class="stack-slab" style="--i:2"><span>self-attention</span></div>
+            <div class="stack-slab" style="--i:1"><span>embedding</span></div>
+            <div class="stack-slab" style="--i:0"><span>token</span></div>
+          </div>
+
+          <div class="hero-tokens">
+            <span class="hero-token" style="--x:46; --dur:5.6s; --delay:-0.2s">il</span>
+            <span class="hero-token" style="--x:18; --dur:6.4s; --delay:-2.1s">gatto</span>
+            <span class="hero-token" style="--x:62; --dur:5.1s; --delay:-3.4s">dorme</span>
+            <span class="hero-token" style="--x:34; --dur:7s; --delay:-4.8s">sul</span>
+            <span class="hero-token" style="--x:54; --dur:5.9s; --delay:-1.3s">divano</span>
+          </div>
+
+          <div class="hero-readout">P(token | contesto) <strong>0,87</strong></div>
+        </div>
+
+        <span class="hero-float hero-float--1">self-attention</span>
+        <span class="hero-float hero-float--2">6 layer attivi</span>
+        <span class="hero-float hero-float--3">token → logit</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-label="Il progetto in numeri">
+    <div class="container">
+      <div class="stat-band reveal">
+        <div class="stat">
+          <span class="stat__value" data-count="7" data-behind-stat>7</span>
+          <span class="stat__label">moduli tematici, dalla tecnica alla cittadinanza</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value" data-count="18">18</span>
+          <span class="stat__label">termini nel glossario con ricerca e filtri</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value" data-count="30" data-suffix="+">30+</span>
+          <span class="stat__label">domande nei quiz con correzione e spiegazioni</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">2017</span>
+          <span class="stat__label">l'anno del paper «Attention Is All You Need»</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="pipeline-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow-index">01</span> Il meccanismo</p>
+        <h2 id="pipeline-title">Cosa c'è dentro una risposta</h2>
+        <p>Un LLM non consulta un archivio di frasi già scritte. Trasforma il testo in numeri, calcola quale token è più probabile e ripete il processo. Clicca o usa <span class="kbd">Tab</span> e <span class="kbd">Invio</span> sui passaggi per esplorarli.</p>
+      </div>
+
+      <div class="diagram-shell reveal" data-diagram="home">
+        <div class="diagram-canvas">
+          <svg viewBox="0 0 760 300" role="group" aria-label="Schema interattivo: domanda, token, rete neurale, probabilità e risposta" font-family="Segoe UI, system-ui, sans-serif">
+            <defs>
+              <marker id="homeArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 10 5 0 10Z" fill="#7c94c4"></path>
+              </marker>
+            </defs>
+            <text class="diagram-label" x="14" y="34">UNA RISPOSTA, CINQUE PASSAGGI</text>
+            <text class="diagram-label" x="14" y="264">Nessun passaggio contiene una «risposta pronta»: tutto emerge dalla sequenza.</text>
+
+            <path class="diagram-link" d="M138 152h16" marker-end="url(#homeArrow)"></path>
+            <path class="diagram-link" d="M286 152h16" marker-end="url(#homeArrow)"></path>
+            <path class="diagram-link" d="M434 152h16" marker-end="url(#homeArrow)"></path>
+            <path class="diagram-link" d="M582 152h16" marker-end="url(#homeArrow)"></path>
+
+            <g class="diagram-node" data-diagram-node="input" tabindex="0" role="button" aria-label="Dettagli: una domanda in linguaggio naturale">
+              <rect x="10" y="118" width="128" height="68" rx="12" fill="#101c33" stroke="rgba(69,227,255,.45)"></rect>
+              <text x="74" y="147" text-anchor="middle" font-size="14" font-weight="600" fill="#eaf1fd">Domanda</text>
+              <text x="74" y="167" text-anchor="middle" font-size="11" fill="#8fa2c4">prompt</text>
+            </g>
+
+            <g class="diagram-node" data-diagram-node="tokens" tabindex="0" role="button" aria-label="Dettagli: il testo diventa token">
+              <rect x="158" y="118" width="128" height="68" rx="12" fill="#101c33" stroke="rgba(155,140,255,.45)"></rect>
+              <text x="222" y="147" text-anchor="middle" font-size="14" font-weight="600" fill="#eaf1fd">Token</text>
+              <text x="222" y="167" text-anchor="middle" font-size="11" fill="#8fa2c4">unità numeriche</text>
+            </g>
+
+            <g class="diagram-node" data-diagram-node="network" tabindex="0" role="button" aria-label="Dettagli: miliardi di parametri al lavoro">
+              <rect x="306" y="118" width="128" height="68" rx="12" fill="#101c33" stroke="rgba(69,227,255,.45)"></rect>
+              <text x="370" y="147" text-anchor="middle" font-size="14" font-weight="600" fill="#eaf1fd">Rete</text>
+              <text x="370" y="167" text-anchor="middle" font-size="11" fill="#8fa2c4">parametri</text>
+            </g>
+
+            <g class="diagram-node" data-diagram-node="logits" tabindex="0" role="button" aria-label="Dettagli: una classifica di probabilità">
+              <rect x="454" y="118" width="128" height="68" rx="12" fill="#101c33" stroke="rgba(84,242,176,.45)"></rect>
+              <text x="518" y="147" text-anchor="middle" font-size="14" font-weight="600" fill="#eaf1fd">Probabilità</text>
+              <text x="518" y="167" text-anchor="middle" font-size="11" fill="#8fa2c4">logit → softmax</text>
+            </g>
+
+            <g class="diagram-node" data-diagram-node="output" tabindex="0" role="button" aria-label="Dettagli: la risposta un token alla volta">
+              <rect x="602" y="118" width="128" height="68" rx="12" fill="#101c33" stroke="rgba(255,194,102,.45)"></rect>
+              <text x="666" y="147" text-anchor="middle" font-size="14" font-weight="600" fill="#eaf1fd">Risposta</text>
+              <text x="666" y="167" text-anchor="middle" font-size="11" fill="#8fa2c4">token successivo</text>
+            </g>
+          </svg>
+        </div>
+        <div class="diagram-panel" data-diagram-panel aria-live="polite">
+          <span class="diagram-panel__tag" data-diagram-tag>01 · Input</span>
+          <h3 data-diagram-title>Una domanda in linguaggio naturale</h3>
+          <p data-diagram-body>Tutto parte da un testo: una domanda, un'istruzione, un documento. Il modello non vede lettere o parole come noi, ma una sequenza di numeri.</p>
+          <span class="diagram-panel__meta" data-diagram-meta>Il prompt è il contesto di partenza.</span>
+          <span class="diagram-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg> Seleziona un passaggio</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="journey-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow-index">02</span> Il percorso</p>
+        <h2 id="journey-title" data-behind-journey data-unlocked="Otto tappe, una sola domanda: cosa succede dentro?">Sette tappe, una sola domanda: cosa succede dentro?</h2>
+        <p>Ogni sezione combina spiegazioni brevi, diagrammi interattivi e verifiche. Puoi seguirle in ordine o partire dal tema che ti interessa.</p>
+      </div>
+
+      <div class="journey-grid" data-stagger>
+        <a class="journey-card reveal" href="pages/architecture.html">
+          <span class="journey-card__num">01</span>
+          <h3>Architettura</h3>
+          <p>Token, embedding, attenzione e transformer: la macchina che prevede il token successivo.</p>
+          <span class="journey-card__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="journey-card reveal" href="pages/training.html">
+          <span class="journey-card__num">02</span>
+          <h3>Addestramento</h3>
+          <p>Dati, pre-training, fine-tuning e allineamento: come nasce e viene educato un modello.</p>
+          <span class="journey-card__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="journey-card reveal" href="pages/hardware.html">
+          <span class="journey-card__num">03</span>
+          <h3>Hardware</h3>
+          <p>GPU, memoria HBM, cluster e data center: quanta energia serve per calcolare.</p>
+          <span class="journey-card__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="journey-card reveal" href="pages/limitations.html">
+          <span class="journey-card__num">04</span>
+          <h3>Limiti</h3>
+          <p>Allucinazioni, contesto, bias e conoscenza datata: cosa un modello non può garantire.</p>
+          <span class="journey-card__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="journey-card reveal" href="pages/security.html">
+          <span class="journey-card__num">05</span>
+          <h3>Sicurezza</h3>
+          <p>Prompt injection, jailbreak, privacy e agenti: rischi concreti e difese possibili.</p>
+          <span class="journey-card__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="journey-card reveal" href="pages/civics.html">
+          <span class="journey-card__num">06</span>
+          <h3>Educazione civica</h3>
+          <p>AI Act, GDPR, copyright, diritti e doveri nella cittadinanza digitale.</p>
+          <span class="journey-card__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="journey-card reveal" href="pages/future.html">
+          <span class="journey-card__num">07</span>
+          <h3>Futuro</h3>
+          <p>Agenti, multimodalità, modelli piccoli e scenari: quali domande ci aspettano.</p>
+          <span class="journey-card__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="journey-card reveal" href="pages/behind.html" data-behind-lock hidden>
+          <span class="journey-card__num">08</span>
+          <h3>Dietro le quinte</h3>
+          <p>Un caso di studio: come un'IA ha scritto il sito, con quali limiti e quali verifiche.</p>
+          <span class="journey-card__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="myths-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow-index">03</span> Prima di iniziare</p>
+        <h2 id="myths-title">Tre idee da mettere subito in discussione</h2>
+        <p>Capire un LLM significa anche smontare alcune aspettative. Non è una persona, non è una banca dati e non è neutrale.</p>
+      </div>
+      <div class="myth-grid" data-stagger>
+        <article class="myth-card reveal">
+          <span class="myth-card__label">Mito</span>
+          <p>«L'IA pensa e capisce come una persona.»</p>
+          <span class="myth-card__label myth-card__label--reality">Realtà</span>
+          <p>Un LLM calcola probabilità su sequenze di token. Può produrre risposte utili e coerenti senza avere intenzioni, esperienze o una comprensione umana del mondo.</p>
+        </article>
+        <article class="myth-card reveal">
+          <span class="myth-card__label">Mito</span>
+          <p>«Se il prompt è scritto bene, la risposta sarà vera.»</p>
+          <span class="myth-card__label myth-card__label--reality">Realtà</span>
+          <p>Un buon prompt migliora la forma e il contesto, ma non elimina allucinazioni, conoscenze datate o errori di ragionamento. La verifica resta necessaria.</p>
+        </article>
+        <article class="myth-card reveal">
+          <span class="myth-card__label">Mito</span>
+          <p>«Un modello è neutrale perché è solo matematica.»</p>
+          <span class="myth-card__label myth-card__label--reality">Realtà</span>
+          <p>I dati, le scelte di progettazione, i criteri di allineamento e gli interessi di chi sviluppa orientano ciò che il modello apprende e come risponde.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="cta-title">
+    <div class="container">
+      <div class="cta-band reveal">
+        <p class="eyebrow" style="justify-content:center">Inizia dal punto giusto per te</p>
+        <h2 id="cta-title">Dalla meccanica alle responsabilità</h2>
+        <p>Vuoi capire come funziona o cosa significa usarlo bene? Puoi partire dall'architettura e arrivare alle regole, oppure seguire il percorso civico completo.</p>
+        <div class="cluster">
+          <a class="btn btn--primary" href="pages/architecture.html">Apri l'architettura
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="pages/civics.html">Vai all'educazione civica
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-aura" aria-hidden="true"></div>
+  <div class="container footer-main">
+    <div class="footer-brand">
+      <a class="brand" href="index.html" aria-label="Inside LLMs, torna alla home">
+        <img class="brand-logo" src="assets/icons/logo.svg" alt="" width="34" height="34">
+        <span class="brand-name">inside<span>llms</span></span>
+      </a>
+      <p>Un percorso didattico per capire come funzionano i Large Language Models, dal transformer alle responsabilità di cittadinanza digitale.</p>
+    </div>
+    <div class="footer-signoff">
+      <p class="footer-meta">© <span data-year>2026</span> Inside LLMs</p>
+      <p class="footer-signoff__note">Contenuti didattici · Educazione civica digitale</p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>I dati tecnici sono ordini di grandezza a scopo didattico e possono variare. Le simulazioni non rappresentano misurazioni reali.</p>
+    <button class="to-top" type="button" data-to-top aria-label="Torna all'inizio della pagina">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      <span>Torna su</span>
+    </button>
+  </div>
+  <span class="footer-watermark" aria-hidden="true">inside llms</span>
+</footer>
+
+</body>
+</html>

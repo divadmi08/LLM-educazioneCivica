@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hardware e infrastruttura — GPU, cluster ed energia | Inside LLMs</title>
+  <meta name="description" content="GPU, TPU, memoria HBM, interconnessioni e data center: come il calcolo e l'energia rendono possibile un LLM. Con calcolatore didattico.">
+  <meta name="author" content="Progetto Inside LLMs">
+  <meta name="theme-color" content="#060a13">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="Inside LLMs">
+  <meta property="og:title" content="Hardware e infrastruttura — GPU, cluster ed energia | Inside LLMs">
+  <meta property="og:description" content="GPU, TPU, memoria HBM, interconnessioni e data center: come il calcolo e l'energia rendono possibile un LLM. Con calcolatore didattico.">
+  <meta property="og:image" content="../assets/images/og-cover.svg">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script defer src="../js/navigation.js"></script>
+  <script defer src="../js/animations.js"></script>
+  <script defer src="../js/diagrams.js"></script>
+  <script defer src="../js/quiz.js"></script>
+  <script defer src="../js/glossary.js"></script>
+  <script defer src="../js/main.js"></script>
+</head>
+<body data-page="hardware">
+<a class="skip-link" href="#main">Salta al contenuto</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html" aria-label="Inside LLMs, torna alla home">
+      <img class="brand-logo" src="../assets/icons/logo.svg" alt="" width="34" height="34">
+      <span class="brand-name">inside<span>llms</span></span>
+    </a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Apri il menu di navigazione">
+      <span class="nav-toggle-box" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Navigazione principale">
+      <ul class="nav-list">
+          <li><a class="nav-link" data-nav="home" href="../index.html">Home</a></li>
+          <li><a class="nav-link" data-nav="architecture" href="architecture.html">Architettura</a></li>
+          <li><a class="nav-link" data-nav="training" href="training.html">Training</a></li>
+          <li><a class="nav-link is-active" aria-current="page" data-nav="hardware" href="hardware.html">Hardware</a></li>
+          <li><a class="nav-link" data-nav="limitations" href="limitations.html">Limiti</a></li>
+          <li><a class="nav-link" data-nav="security" href="security.html">Sicurezza</a></li>
+          <li><a class="nav-link" data-nav="civics" href="civics.html">Civica</a></li>
+          <li><a class="nav-link" data-nav="future" href="future.html">Futuro</a></li>
+          <li data-behind-lock hidden><a class="nav-link" data-nav="behind" href="behind.html">Dietro le quinte</a></li>
+      </ul>
+      <p class="nav-note">Un percorso per capire e discutere</p>
+    </nav>
+  </div>
+  <div class="scroll-progress" data-progress aria-hidden="true"></div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Percorso di navigazione">
+        <ol>
+          <li><a href="../index.html">Home</a></li>
+          <li aria-current="page">Hardware</li>
+        </ol>
+      </nav>
+      <p class="eyebrow"><span class="eyebrow-index">03</span> Hardware</p>
+      <h1>Il calcolo invisibile dietro una risposta</h1>
+      <p class="lead">Un LLM vive in enormi data center fatti di acceleratori, memoria ad alta banda, reti velocissime e impianti di raffreddamento. Ogni risposta consuma risorse reali: capire l'infrastruttura aiuta a discutere costi, accesso ed energia.</p>
+      <ul class="page-facts">
+        <li>GPU e TPU</li>
+        <li>Memoria HBM</li>
+        <li>Cluster e rete</li>
+        <li>Calcolatore energetico</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="stack-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Dall'idea al data center</p>
+        <h2 id="stack-title">La pila dell'infrastruttura</h2>
+        <p>La potenza di un modello non dipende solo dal numero di parametri. Dipende da quanta memoria, banda e comunicazione riescono a sostenere i calcoli.</p>
+      </div>
+
+      <div class="diagram-shell reveal" data-diagram="hardware">
+        <div class="diagram-canvas">
+          <svg viewBox="0 0 780 480" role="group" aria-label="Diagramma interattivo dell'infrastruttura hardware" font-family="Segoe UI, system-ui, sans-serif">
+            <defs>
+              <marker id="hwArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0 10 5 0 10Z" fill="#7c94c4"></path>
+              </marker>
+            </defs>
+            <text class="diagram-label" x="18" y="28">DAL CHIP AL DATA CENTER</text>
+
+            <rect x="20" y="52" width="430" height="330" rx="18" fill="rgba(69,227,255,.025)" stroke="rgba(69,227,255,.22)" stroke-dasharray="6 6"></rect>
+            <text class="diagram-label" x="40" y="78">CLUSTER</text>
+
+            <rect x="48" y="96" width="374" height="252" rx="16" fill="rgba(155,140,255,.03)" stroke="rgba(155,140,255,.24)"></rect>
+            <text class="diagram-label" x="66" y="120">NODO · 8 GPU</text>
+
+            <g class="diagram-node" data-diagram-node="cluster" tabindex="0" role="button" aria-label="Dettagli: cluster di calcolo">
+              <rect x="20" y="52" width="430" height="330" rx="18" fill="transparent" stroke="transparent"></rect>
+            </g>
+
+            <g class="diagram-node" data-diagram-node="node" tabindex="0" role="button" aria-label="Dettagli: nodo con più GPU">
+              <rect x="48" y="96" width="374" height="252" rx="16" fill="transparent" stroke="transparent"></rect>
+              <text x="66" y="354" font-size="10" fill="#6f7e9c">CPU · memoria di sistema · rete locale</text>
+            </g>
+
+            <g class="diagram-node" data-diagram-node="gpu" tabindex="0" role="button" aria-label="Dettagli: GPU">
+              <rect x="72" y="140" width="150" height="94" rx="12" fill="#101c33" stroke="rgba(69,227,255,.55)"></rect>
+              <text x="147" y="169" text-anchor="middle" font-size="14" font-weight="600" fill="#eaf1fd">GPU</text>
+              <text x="147" y="188" text-anchor="middle" font-size="10" fill="#8fa2c4">tensor core</text>
+              <text x="147" y="205" text-anchor="middle" font-size="10" fill="#8fa2c4">FP16 · BF16 · FP8</text>
+            </g>
+
+            <g class="diagram-node" data-diagram-node="hbm" tabindex="0" role="button" aria-label="Dettagli: memoria HBM">
+              <rect x="252" y="140" width="150" height="94" rx="12" fill="#101c33" stroke="rgba(84,242,176,.5)"></rect>
+              <text x="327" y="169" text-anchor="middle" font-size="14" font-weight="600" fill="#eaf1fd">Memoria HBM</text>
+              <text x="327" y="188" text-anchor="middle" font-size="10" fill="#8fa2c4">pesi + KV cache</text>
+              <text x="327" y="205" text-anchor="middle" font-size="10" fill="#8fa2c4">banda elevata</text>
+            </g>
+
+            <path class="diagram-link" d="M222 187h30" marker-end="url(#hwArrow)"></path>
+
+            <text x="72" y="272" font-size="10" fill="#8fa2c4">Il collo di bottiglia spesso non è il calcolo,</text>
+            <text x="72" y="288" font-size="10" fill="#8fa2c4">ma il tempo necessario a spostare i dati.</text>
+
+            <g class="diagram-node" data-diagram-node="network" tabindex="0" role="button" aria-label="Dettagli: interconnessioni di rete">
+              <rect x="510" y="62" width="230" height="80" rx="12" fill="#101c33" stroke="rgba(155,140,255,.5)"></rect>
+              <text x="625" y="91" text-anchor="middle" font-size="14" font-weight="600" fill="#eaf1fd">Rete</text>
+              <text x="625" y="111" text-anchor="middle" font-size="10" fill="#8fa2c4">NVLink · InfiniBand</text>
+            </g>
+
+            <g class="diagram-node" data-diagram-node="cooling" tabindex="0" role="button" aria-label="Dettagli: raffreddamento">
+              <rect x="510" y="178" width="230" height="80" rx="12" fill="#101c33" stroke="rgba(69,227,255,.45)"></rect>
+              <text x="625" y="207" text-anchor="middle" font-size="14" font-weight="600" fill="#eaf1fd">Raffreddamento</text>
+              <text x="625" y="227" text-anchor="middle" font-size="10" fill="#8fa2c4">aria o liquido · PUE</text>
+            </g>
+
+            <g class="diagram-node" data-diagram-node="grid" tabindex="0" role="button" aria-label="Dettagli: energia e rete elettrica">
+              <rect x="510" y="294" width="230" height="80" rx="12" fill="#101c33" stroke="rgba(255,194,102,.5)"></rect>
+              <text x="625" y="323" text-anchor="middle" font-size="14" font-weight="600" fill="#eaf1fd">Energia</text>
+              <text x="625" y="343" text-anchor="middle" font-size="10" fill="#8fa2c4">rete elettrica · acqua</text>
+            </g>
+
+            <path class="diagram-link" d="M450 102h48" marker-end="url(#hwArrow)"></path>
+            <path class="diagram-link" d="M450 218h48" marker-end="url(#hwArrow)"></path>
+            <path class="diagram-link" d="M450 334h48" marker-end="url(#hwArrow)"></path>
+          </svg>
+        </div>
+        <div class="diagram-panel" data-diagram-panel aria-live="polite">
+          <span class="diagram-panel__tag" data-diagram-tag>Scala</span>
+          <h3 data-diagram-title>Cluster di calcolo</h3>
+          <p data-diagram-body>Un training frontier può usare migliaia di acceleratori collegati per settimane. Il cluster comprende rete ad alta velocità, storage, alimentazione e raffreddamento.</p>
+          <span class="diagram-panel__meta" data-diagram-meta>La potenza di calcolo si misura in operazioni al secondo (FLOP/s).</span>
+          <span class="diagram-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg> Seleziona un componente</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="comparison-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Acceleratori</p>
+        <h2 id="comparison-title">GPU e TPU: stessa idea, progetti diversi</h2>
+        <p>Entrambi accelerano il calcolo parallelo. La differenza sta nell'ecosistema, nella programmazione e nel modo in cui vengono integrati nei cluster.</p>
+      </div>
+
+      <div class="compare reveal">
+        <div class="compare__col">
+          <span class="tag tag--accent">GPU</span>
+          <h3 style="margin-top:0.7rem">Massima flessibilità</h3>
+          <ul>
+            <li>Nata per grafica, oggi usata per calcolo scientifico e IA</li>
+            <li>Tensor core per moltiplicazioni di matrici</li>
+            <li>Ecosistema software molto ampio</li>
+            <li>Disponibile in cloud e in formati diversi</li>
+          </ul>
+        </div>
+        <div class="compare__col compare__col--violet">
+          <span class="tag tag--violet">TPU</span>
+          <h3 style="margin-top:0.7rem">Progettazione integrata</h3>
+          <ul>
+            <li>Acceleratore specializzato per operazioni di machine learning</li>
+            <li>Integrazione stretta con l'infrastruttura cloud</li>
+            <li>Buona efficienza su carichi compatibili</li>
+            <li>Ecosistema software più specifico</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout reveal" style="margin-top:1.2rem">
+        <span class="callout__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </span>
+        <div><strong>La memoria è il vero vincolo</strong><p>Pesi, gradienti, attivazioni e cache delle chiavi/valori occupano memoria. Se il modello non entra in un acceleratore, si usano più dispositivi, precisione ridotta o partizionamento. Ogni scelta ha un costo in complessità.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="power-title">
+    <div class="container">
+      <div class="split">
+        <div class="reveal">
+          <p class="eyebrow">Ordini di grandezza</p>
+          <h2 id="power-title">Quanta potenza, a quale scala?</h2>
+          <p class="muted" style="margin-top:1rem">La potenza cresce molto più rapidamente del numero di dispositivi: un data center non è un PC più grande. Le cifre sono indicative e servono a dare un ordine di grandezza.</p>
+          <div class="bar-chart reveal" data-stagger role="img" aria-label="Confronto indicativo della potenza elettrica: una GPU circa 0,7 chilowatt, un nodo da otto GPU circa 5,6 chilowatt, un rack circa 50 chilowatt, un data center circa 100.000 chilowatt. Scala logaritmica.">
+            <div class="bar-row"><span>GPU</span><div class="bar-track"><span class="bar-fill" style="--pct:6"></span></div><span class="bar-value">≈ 0,7 kW</span></div>
+            <div class="bar-row"><span>Nodo (8 GPU)</span><div class="bar-track"><span class="bar-fill" style="--pct:18"></span></div><span class="bar-value">≈ 5,6 kW</span></div>
+            <div class="bar-row"><span>Rack</span><div class="bar-track"><span class="bar-fill" style="--pct:40"></span></div><span class="bar-value">≈ 50 kW</span></div>
+            <div class="bar-row"><span>Data center</span><div class="bar-track"><span class="bar-fill" style="--pct:100"></span></div><span class="bar-value">≈ 100 MW</span></div>
+          </div>
+          <p class="note" style="margin-top:0.7rem">Barre su scala logaritmica: servono a confrontare ordini di grandezza, non proporzioni lineari.</p>
+        </div>
+
+        <div class="reveal">
+          <div class="calc" data-energy-calc>
+            <div>
+              <p class="eyebrow" style="margin-bottom:0.3rem">Calcolatore didattico</p>
+              <h3>Quanta energia per generare?</h3>
+            </div>
+            <div class="calc__row">
+              <label class="calc__label" for="token-range">Token elaborati <span class="calc__output" data-tokens-out>10.000</span></label>
+              <input id="token-range" type="range" min="1000" max="1000000" step="1000" value="10000" data-token-range>
+            </div>
+            <fieldset class="segmented">
+              <legend>Dimensione del modello</legend>
+              <label class="seg-option"><input type="radio" name="model-size" value="small"><span>Piccolo<small>~3B parametri</small></span></label>
+              <label class="seg-option"><input type="radio" name="model-size" value="medium" checked><span>Medio<small>~30B parametri</small></span></label>
+              <label class="seg-option"><input type="radio" name="model-size" value="large"><span>Grande<small>~200B+ parametri</small></span></label>
+            </fieldset>
+            <div class="calc__result" aria-live="polite">
+              <span class="calc__value"><span data-energy-value>6,0</span> <span data-energy-unit style="font-size:.48em;letter-spacing:0">Wh</span></span>
+              <span class="calc__equal" data-energy-compare>Come una lampadina LED da 10 W accesa per 36 minuti.</span>
+              <p class="note">Stima illustrativa basata su fattori didattici. Il consumo reale dipende da hardware, data center, lunghezza della risposta e modalità di utilizzo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="parallel-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Scalare il calcolo</p>
+        <h2 id="parallel-title">Tre modi per usare più acceleratori</h2>
+        <p>Addestrare un modello enorme su un solo dispositivo è impossibile. Il lavoro viene distribuito, ma ogni strategia introduce comunicazione e complessità.</p>
+      </div>
+      <div class="par-stage reveal" data-par-stage>
+        <div class="par-stage__head">
+          <span class="par-stage__label">Simulazione · come si distribuisce il calcolo</span>
+          <div class="par-tabs" role="tablist" aria-label="Strategie di parallelismo">
+            <button class="par-tab is-active" type="button" role="tab" aria-selected="true" data-par-tab="0">Cluster</button>
+            <button class="par-tab" type="button" role="tab" aria-selected="false" data-par-tab="1">Dati</button>
+            <button class="par-tab" type="button" role="tab" aria-selected="false" data-par-tab="2">Tensori</button>
+            <button class="par-tab" type="button" role="tab" aria-selected="false" data-par-tab="3">Pipeline</button>
+          </div>
+        </div>
+        <div class="par-canvas">
+          <div class="par-view is-active" data-par-view="0">
+            <div class="par-gpus">
+              <div class="gpu">
+                <span class="gpu__name">GPU 01</span>
+                <span class="gpu__model">H100 · 80 GB</span>
+                <div class="gpu__bars" aria-hidden="true"><i style="--h:34;--b:0"></i><i style="--h:12;--b:1"></i><i style="--h:46;--b:2"></i><i style="--h:22;--b:3"></i><i style="--h:38;--b:4"></i><i style="--h:16;--b:5"></i></div>
+                <span class="gpu__tag">utilizzo 97%</span>
+              </div>
+              <div class="gpu">
+                <span class="gpu__name">GPU 02</span>
+                <span class="gpu__model">H100 · 80 GB</span>
+                <div class="gpu__bars" aria-hidden="true"><i style="--h:40;--b:1"></i><i style="--h:18;--b:2"></i><i style="--h:30;--b:3"></i><i style="--h:48;--b:4"></i><i style="--h:14;--b:5"></i><i style="--h:26;--b:6"></i></div>
+                <span class="gpu__tag">utilizzo 94%</span>
+              </div>
+              <div class="gpu">
+                <span class="gpu__name">GPU 03</span>
+                <span class="gpu__model">H100 · 80 GB</span>
+                <div class="gpu__bars" aria-hidden="true"><i style="--h:28;--b:2"></i><i style="--h:44;--b:3"></i><i style="--h:20;--b:4"></i><i style="--h:36;--b:5"></i><i style="--h:10;--b:6"></i><i style="--h:42;--b:7"></i></div>
+                <span class="gpu__tag">utilizzo 96%</span>
+              </div>
+              <div class="gpu">
+                <span class="gpu__name">GPU 04</span>
+                <span class="gpu__model">H100 · 80 GB</span>
+                <div class="gpu__bars" aria-hidden="true"><i style="--h:46;--b:3"></i><i style="--h:24;--b:4"></i><i style="--h:34;--b:5"></i><i style="--h:16;--b:6"></i><i style="--h:40;--b:7"></i><i style="--h:20;--b:8"></i></div>
+                <span class="gpu__tag">utilizzo 95%</span>
+              </div>
+            </div>
+            <div class="par-sync">
+              <span class="par-sync__label">NVLink · all-reduce</span>
+              <span class="par-sync__rail" aria-hidden="true"><i></i></span>
+            </div>
+            <p class="par-stage__caption"><strong>Un nodo, otto acceleratori.</strong> Le GPU condividono memoria e rete ad alta velocità. La comunicazione tra nodi diversi è più lenta e diventa il vero collo di bottiglia.</p>
+          </div>
+
+          <div class="par-view" data-par-view="1" hidden>
+            <div class="par-gpus">
+              <div class="gpu">
+                <span class="gpu__name">GPU 01</span>
+                <span class="gpu__model">batch A</span>
+                <div class="gpu__bars" aria-hidden="true"><i style="--h:30;--b:0"></i><i style="--h:44;--b:1"></i><i style="--h:18;--b:2"></i><i style="--h:36;--b:3"></i><i style="--h:24;--b:4"></i><i style="--h:40;--b:5"></i></div>
+                <span class="gpu__tag">stesso modello</span>
+              </div>
+              <div class="gpu">
+                <span class="gpu__name">GPU 02</span>
+                <span class="gpu__model">batch B</span>
+                <div class="gpu__bars" aria-hidden="true"><i style="--h:42;--b:1"></i><i style="--h:22;--b:2"></i><i style="--h:38;--b:3"></i><i style="--h:14;--b:4"></i><i style="--h:46;--b:5"></i><i style="--h:26;--b:6"></i></div>
+                <span class="gpu__tag">stesso modello</span>
+              </div>
+              <div class="gpu">
+                <span class="gpu__name">GPU 03</span>
+                <span class="gpu__model">batch C</span>
+                <div class="gpu__bars" aria-hidden="true"><i style="--h:20;--b:2"></i><i style="--h:36;--b:3"></i><i style="--h:48;--b:4"></i><i style="--h:28;--b:5"></i><i style="--h:12;--b:6"></i><i style="--h:44;--b:7"></i></div>
+                <span class="gpu__tag">stesso modello</span>
+              </div>
+              <div class="gpu">
+                <span class="gpu__name">GPU 04</span>
+                <span class="gpu__model">batch D</span>
+                <div class="gpu__bars" aria-hidden="true"><i style="--h:38;--b:3"></i><i style="--h:16;--b:4"></i><i style="--h:32;--b:5"></i><i style="--h:46;--b:6"></i><i style="--h:22;--b:7"></i><i style="--h:34;--b:8"></i></div>
+                <span class="gpu__tag">stesso modello</span>
+              </div>
+            </div>
+            <div class="par-sync">
+              <span class="par-sync__label">All-reduce dei gradienti</span>
+              <span class="par-sync__rail" aria-hidden="true"><i></i></span>
+            </div>
+            <p class="par-stage__caption"><strong>Data parallel.</strong> Ogni GPU vede un sottoinsieme di dati. Dopo il backward, i gradienti vengono mediati e sincronizzati: il modello resta replicato, il costo è la comunicazione.</p>
+          </div>
+
+          <div class="par-view" data-par-view="2" hidden>
+            <div class="par-tensor">
+              <div class="tensor-row">
+                <div class="tensor-half"><strong>GPU 0</strong><span>metà della matrice dei pesi</span><div class="tensor-split" aria-hidden="true"><i></i></div></div>
+                <span class="tensor-link" aria-hidden="true">↔</span>
+                <div class="tensor-half"><strong>GPU 1</strong><span>metà della matrice dei pesi</span><div class="tensor-split" aria-hidden="true"><i></i></div></div>
+              </div>
+              <div class="tensor-row">
+                <div class="tensor-half"><strong>GPU 2</strong><span>attivazioni intermedie</span><div class="tensor-split" aria-hidden="true"><i></i></div></div>
+                <span class="tensor-link" aria-hidden="true">↔</span>
+                <div class="tensor-half"><strong>GPU 3</strong><span>attivazioni intermedie</span><div class="tensor-split" aria-hidden="true"><i></i></div></div>
+              </div>
+            </div>
+            <p class="par-stage__caption"><strong>Tensor parallel.</strong> Una sola operazione viene spezzata tra più GPU. I risultati parziali devono essere scambiati a ogni layer: serve una rete rapidissima e una buona dose di sincronizzazione.</p>
+          </div>
+
+          <div class="par-view" data-par-view="3" hidden>
+            <div class="pipeline-track">
+              <span class="pipeline-packet" aria-hidden="true"></span>
+              <span class="pipeline-packet pipeline-packet--2" aria-hidden="true"></span>
+              <span class="pipeline-packet pipeline-packet--3" aria-hidden="true"></span>
+              <div class="pipeline-stage">
+                <strong>GPU 0 · strati 1–8</strong>
+                <span>micro-batch 1</span>
+                <div class="layer-bar" style="--i:0" aria-hidden="true"></div>
+                <div class="layer-bar" style="--i:1" aria-hidden="true"></div>
+                <div class="layer-bar" style="--i:2" aria-hidden="true"></div>
+              </div>
+              <div class="pipeline-stage">
+                <strong>GPU 1 · strati 9–16</strong>
+                <span>micro-batch 2</span>
+                <div class="layer-bar" style="--i:1" aria-hidden="true"></div>
+                <div class="layer-bar" style="--i:2" aria-hidden="true"></div>
+                <div class="layer-bar" style="--i:3" aria-hidden="true"></div>
+              </div>
+              <div class="pipeline-stage">
+                <strong>GPU 2 · strati 17–24</strong>
+                <span>micro-batch 3</span>
+                <div class="layer-bar" style="--i:2" aria-hidden="true"></div>
+                <div class="layer-bar" style="--i:3" aria-hidden="true"></div>
+                <div class="layer-bar" style="--i:4" aria-hidden="true"></div>
+              </div>
+              <div class="pipeline-stage">
+                <strong>GPU 3 · strati 25–32</strong>
+                <span>micro-batch 4</span>
+                <div class="layer-bar" style="--i:3" aria-hidden="true"></div>
+                <div class="layer-bar" style="--i:4" aria-hidden="true"></div>
+                <div class="layer-bar" style="--i:5" aria-hidden="true"></div>
+              </div>
+            </div>
+            <p class="par-stage__caption"><strong>Pipeline parallel.</strong> Strati diversi vivono su GPU diverse e i micro-batch scorrono come in una catena di montaggio. Se una fase è più lenta, tutte le altre aspettano.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid--3" data-stagger>
+        <article class="card reveal">
+          <span class="card__index">01</span>
+          <h3>Data parallel</h3>
+          <p>Ogni dispositivo elabora un sottoinsieme di dati e i gradienti vengono sincronizzati. Semplice da concettualizzare, ma richiede di replicare il modello e comunicare molto.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card__index">02</span>
+          <h3>Tensor parallel</h3>
+          <p>Una singola operazione viene divisa tra più dispositivi. Serve una rete molto veloce perché i risultati parziali devono essere scambiati frequentemente.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card__index">03</span>
+          <h3>Pipeline parallel</h3>
+          <p>Strati diversi del modello vivono su dispositivi diversi e i dati scorrono come in una catena di montaggio. Il bilanciamento è delicato: un passaggio lento rallenta tutti.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="impact-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Impatto</p>
+        <h2 id="impact-title">Il costo non è solo elettrico</h2>
+        <p>L'infrastruttura consuma energia, acqua e materiali. La domanda civile non è «quanta IA possiamo permetterci?» ma «quale IA vogliamo, con quali priorità?».</p>
+      </div>
+      <div class="grid grid--4" data-stagger>
+        <article class="card reveal">
+          <span class="card__icon card__icon--amber" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>
+          </span>
+          <h3>Energia</h3>
+          <p>Training e inferenza richiedono elettricità continua. La fonte e la posizione dei data center cambiano l'impronta effettiva.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s6 7 6 12a6 6 0 0 1-12 0c0-5 6-12 6-12Z"/></svg>
+          </span>
+          <h3>Acqua</h3>
+          <p>Il raffreddamento può richiedere acqua, soprattutto in impianti evaporativi. Il prelievo incide sulle comunità locali.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card__icon card__icon--violet" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </span>
+          <h3>Hardware</h3>
+          <p>Acceleratori e memorie richiedono minerali, fabbriche e catene di fornitura globali. La produzione ha un impatto prima dell'uso.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card__icon card__icon--rose" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15M10 11v6M14 11v6"/></svg>
+          </span>
+          <h3>Rifiuti elettronici</h3>
+          <p>Il ciclo di vita degli acceleratori è breve rispetto all'infrastruttura civile. Riciclo, riuso e progettazione sostenibile sono parte della discussione.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="quiz-hardware" aria-labelledby="quiz-hardware-title">
+    <div class="container container--narrow">
+      <div class="section-head">
+        <p class="eyebrow">Verifica</p>
+        <h2 id="quiz-hardware-title">Quattro domande sull'hardware</h2>
+        <p>Ricorda la differenza tra calcolo, memoria e comunicazione: sono tre vincoli distinti.</p>
+      </div>
+
+      <div class="quiz reveal" data-quiz>
+        <div class="quiz__head">
+          <div>
+            <span class="quiz__kicker">Quiz · Hardware</span>
+            <h3>Chip, memoria e data center</h3>
+          </div>
+          <span class="quiz__count">4 domande</span>
+        </div>
+
+        <fieldset class="quiz-question" data-question data-correct="c" data-explanation="La memoria HBM ospita pesi, attivazioni e cache delle chiavi/valori. La sua capacità e la sua banda sono spesso il vincolo principale per eseguire modelli grandi.">
+          <legend class="quiz-prompt"><span class="quiz-index">01</span> Dove risiedono pesi e KV cache durante l'inferenza?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="hw-q1" value="a"><span class="quiz-option-text"><b>A</b> Nella CPU del router</span></label>
+            <label class="quiz-option"><input type="radio" name="hw-q1" value="b"><span class="quiz-option-text"><b>B</b> Nel disco rigido del browser</span></label>
+            <label class="quiz-option"><input type="radio" name="hw-q1" value="c"><span class="quiz-option-text"><b>C</b> Nella memoria ad alta banda degli acceleratori</span></label>
+            <label class="quiz-option"><input type="radio" name="hw-q1" value="d"><span class="quiz-option-text"><b>D</b> Nella cache DNS</span></label>
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-question data-correct="b" data-explanation="Il PUE confronta l'energia totale del data center con quella usata dai dispositivi IT. Un valore più vicino a 1 indica meno energia sprecata in raffreddamento e distribuzione.">
+          <legend class="quiz-prompt"><span class="quiz-index">02</span> Che cosa misura il PUE?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="hw-q2" value="a"><span class="quiz-option-text"><b>A</b> La velocità della rete</span></label>
+            <label class="quiz-option"><input type="radio" name="hw-q2" value="b"><span class="quiz-option-text"><b>B</b> L'efficienza energetica complessiva del data center</span></label>
+            <label class="quiz-option"><input type="radio" name="hw-q2" value="c"><span class="quiz-option-text"><b>C</b> Il numero di parametri del modello</span></label>
+            <label class="quiz-option"><input type="radio" name="hw-q2" value="d"><span class="quiz-option-text"><b>D</b> La precisione dei calcoli</span></label>
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-question data-correct="a" data-explanation="Spostare dati tra memoria e chip richiede tempo ed energia. Se la banda è insufficiente, i tensor core restano in attesa: è il classico memory wall.">
+          <legend class="quiz-prompt"><span class="quiz-index">03</span> Perché la banda di memoria è cruciale?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="hw-q3" value="a"><span class="quiz-option-text"><b>A</b> Perché i chip possono restare in attesa dei dati da elaborare</span></label>
+            <label class="quiz-option"><input type="radio" name="hw-q3" value="b"><span class="quiz-option-text"><b>B</b> Perché aumenta la risoluzione del testo</span></label>
+            <label class="quiz-option"><input type="radio" name="hw-q3" value="c"><span class="quiz-option-text"><b>C</b> Perché sostituisce la tokenizzazione</span></label>
+            <label class="quiz-option"><input type="radio" name="hw-q3" value="d"><span class="quiz-option-text"><b>D</b> Perché riduce il numero di utenti</span></label>
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+
+        <fieldset class="quiz-question" data-question data-correct="d" data-explanation="Quantizzazione, distillazione e modelli più piccoli riducono il costo di inferenza. Addestrare un modello più grande non è una soluzione al costo di ogni risposta già erogata.">
+          <legend class="quiz-prompt"><span class="quiz-index">04</span> Quale strategia può ridurre il costo dell'inferenza?</legend>
+          <div class="quiz-options">
+            <label class="quiz-option"><input type="radio" name="hw-q4" value="a"><span class="quiz-option-text"><b>A</b> Aumentare la lunghezza del contesto senza limiti</span></label>
+            <label class="quiz-option"><input type="radio" name="hw-q4" value="b"><span class="quiz-option-text"><b>B</b> Duplicare i data center</span></label>
+            <label class="quiz-option"><input type="radio" name="hw-q4" value="c"><span class="quiz-option-text"><b>C</b> Disattivare la memoria HBM</span></label>
+            <label class="quiz-option"><input type="radio" name="hw-q4" value="d"><span class="quiz-option-text"><b>D</b> Quantizzazione, distillazione o modelli più piccoli</span></label>
+          </div>
+          <p class="quiz-feedback" hidden></p>
+        </fieldset>
+
+        <div class="quiz-actions">
+          <button class="btn btn--primary" type="button" data-quiz-check>Verifica risposte</button>
+          <button class="btn btn--ghost" type="button" data-quiz-reset hidden>Riprova</button>
+        </div>
+
+        <div class="quiz-result" data-quiz-result aria-live="polite" hidden>
+          <div class="quiz-scoreline">
+            <strong data-quiz-score>0/4</strong>
+            <span data-quiz-percent>0%</span>
+          </div>
+          <div class="meter" aria-hidden="true"><span data-quiz-meter></span></div>
+          <p class="quiz-message" data-quiz-message></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <nav class="page-pager" data-pager aria-label="Navigazione tra le pagine"></nav>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-aura" aria-hidden="true"></div>
+  <div class="container footer-main">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html" aria-label="Inside LLMs, torna alla home">
+        <img class="brand-logo" src="../assets/icons/logo.svg" alt="" width="34" height="34">
+        <span class="brand-name">inside<span>llms</span></span>
+      </a>
+      <p>Un percorso didattico per capire come funzionano i Large Language Models, dal transformer alle responsabilità di cittadinanza digitale.</p>
+    </div>
+    <div class="footer-signoff">
+      <p class="footer-meta">© <span data-year>2026</span> Inside LLMs</p>
+      <p class="footer-signoff__note">Contenuti didattici · Educazione civica digitale</p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>I dati tecnici sono ordini di grandezza a scopo didattico e possono variare. Le simulazioni non rappresentano misurazioni reali.</p>
+    <button class="to-top" type="button" data-to-top aria-label="Torna all'inizio della pagina">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      <span>Torna su</span>
+    </button>
+  </div>
+  <span class="footer-watermark" aria-hidden="true">inside llms</span>
+</footer>
+
+</body>
+</html>

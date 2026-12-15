@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="ogTitle">
+  <title id="ogTitle">Inside LLMs — Capire i Large Language Models</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#060a13"/>
+      <stop offset=".55" stop-color="#0a1120"/>
+      <stop offset="1" stop-color="#10162d"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="120" y1="180" x2="700" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#45e3ff"/>
+      <stop offset="1" stop-color="#9b8cff"/>
+    </linearGradient>
+    <radialGradient id="orb" cx="0" cy="0" r="1" gradientTransform="translate(930 315) scale(250)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#45e3ff" stop-opacity=".4"/>
+      <stop offset=".5" stop-color="#9b8cff" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#9b8cff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0v48" fill="none" stroke="#7c94c4" stroke-opacity=".08"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <circle cx="930" cy="315" r="250" fill="url(#orb)"/>
+  <g fill="none" stroke="url(#acc)" stroke-opacity=".45">
+    <circle cx="930" cy="315" r="118" stroke-dasharray="4 10"/>
+    <circle cx="930" cy="315" r="176" stroke-opacity=".2"/>
+    <circle cx="930" cy="315" r="66"/>
+    <path d="M930 197v-52M930 433v52M812 315h-52M1048 315h52M847 232l-37-37M1013 398l37 37M1013 232l37-37M847 398l-37 37" stroke-dasharray="3 7"/>
+  </g>
+  <g fill="#45e3ff">
+    <circle cx="930" cy="315" r="10"/>
+    <circle cx="930" cy="197" r="5"/>
+    <circle cx="1048" cy="315" r="5"/>
+    <circle cx="930" cy="433" r="5"/>
+    <circle cx="812" cy="315" r="5"/>
+  </g>
+  <text x="100" y="150" fill="#8fa2c4" font-family="Segoe UI, system-ui, sans-serif" font-size="22" letter-spacing="4" font-weight="600">EDUCAZIONE CIVICA · INTELLIGENZA ARTIFICIALE</text>
+  <text x="96" y="286" fill="#eaf1fd" font-family="Segoe UI, system-ui, sans-serif" font-size="104" font-weight="700" letter-spacing="-3">inside<tspan fill="url(#acc)">llms</tspan></text>
+  <text x="100" y="356" fill="#b7c6e2" font-family="Segoe UI, system-ui, sans-serif" font-size="38" font-weight="500">Capire i Large Language Models</text>
+  <text x="100" y="410" fill="#7e8fae" font-family="Segoe UI, system-ui, sans-serif" font-size="25">Dall'architettura transformer all'educazione civica digitale.</text>
+  <g font-family="Segoe UI, system-ui, sans-serif" font-size="21" fill="#cfe2ff">
+    <rect x="100" y="462" width="160" height="46" rx="23" fill="#101c33" stroke="#45e3ff" stroke-opacity=".4"/>
+    <text x="180" y="492" text-anchor="middle">HTML5</text>
+    <rect x="274" y="462" width="160" height="46" rx="23" fill="#101c33" stroke="#9b8cff" stroke-opacity=".4"/>
+    <text x="354" y="492" text-anchor="middle">CSS3</text>
+    <rect x="448" y="462" width="230" height="46" rx="23" fill="#101c33" stroke="#54f2b0" stroke-opacity=".4"/>
+    <text x="563" y="492" text-anchor="middle">JavaScript ES6+</text>
+  </g>
+  <text x="100" y="566" fill="#6c7a95" font-family="Segoe UI, system-ui, sans-serif" font-size="20">Nessun framework · Nessuna dipendenza · Solo web nativo</text>
+</svg>

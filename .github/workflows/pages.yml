@@ -1,0 +1,62 @@
+# Pubblica il sito statico su GitHub Pages a ogni push sul branch main.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Permette di rilanciare il deploy a mano dalla scheda Actions,
+  # per esempio dopo aver cambiato le impostazioni di Pages.
+  workflow_dispatch:
+
+# Permessi minimi richiesti da GitHub Pages.
+permissions:
+  contents: read   # legge i file del repository
+  pages: write     # pubblica su GitHub Pages
+  id-token: write  # dimostra che il deploy arriva da questo repository
+
+# Un solo deploy alla volta: le esecuzioni successive aspettano il turno.
+# Quella in corso non viene interrotta, così il sito non resta a metà.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest   # macchina virtuale Linux fornita da GitHub
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      # Mostra il link del sito nella pagina del deploy.
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # 1. Copia i file del repository sulla macchina virtuale.
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # 2. Prepara le informazioni di GitHub Pages per il deploy.
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      # 3. Controllo rapido: se un file JavaScript ha un errore di sintassi,
+      #    il deploy si ferma prima di pubblicare una versione rotta.
+      - name: Check JavaScript syntax
+        run: for file in js/*.js; do node --check "$file"; done
+
+      # 4. Mette in _site solo i file del sito: in questo modo il PDF della
+      #    consegna, .github e .opencode non finiscono online.
+      - name: Prepare site folder
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -r pages css js assets _site/
+
+      # 5. Impacchetta la cartella _site in un archivio.
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      # 6. Pubblica quell'archivio su GitHub Pages.
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
